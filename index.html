@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<title>THE TONIO FILES</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#060609;--pn:#0d0d13;--ink:#dcd8cf;--mut:#8b877f;--bl:#d4172a;--ln:#272730;--cy:#3de0ff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--hd:Impact,"Arial Black",sans-serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--mono);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;background:repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.8));animation:fl 7s infinite}
+@keyframes fl{0%,47%,53%,100%{opacity:.9}50%{opacity:.55}}
+[hidden]{display:none!important}
+.stage{display:none}.stage.on{display:block}
+a{color:var(--bl)}
+.w{max-width:980px;margin:0 auto;padding:0 18px}
+.mut{color:var(--mut)}
+.rec{color:var(--bl);animation:bk 1.2s steps(2) infinite}
+@keyframes bk{50%{opacity:.2}}
+.gl{font:900 clamp(2.4rem,11vw,5.4rem)/1.05 var(--hd);letter-spacing:.04em;position:relative;display:inline-block;margin:.15em 0}
+.gl.s{font-size:clamp(1.7rem,7vw,3rem)}
+.gl::before,.gl::after{content:attr(data-t);position:absolute;inset:0;overflow:hidden}
+.gl::before{color:var(--bl);transform:translateX(3px);clip-path:inset(0 0 100% 0);animation:g1 3.4s infinite steps(1)}
+.gl::after{color:var(--cy);transform:translateX(-3px);clip-path:inset(100% 0 0 0);animation:g2 2.9s infinite steps(1)}
+@keyframes g1{0%,90%,100%{clip-path:inset(0 0 100% 0)}92%{clip-path:inset(20% 0 55% 0)}95%{clip-path:inset(60% 0 10% 0)}}
+@keyframes g2{0%,85%,100%{clip-path:inset(100% 0 0 0)}87%{clip-path:inset(40% 0 30% 0)}93%{clip-path:inset(5% 0 80% 0)}}
+.btn{background:var(--bl);color:#fff;border:1px solid var(--bl);padding:10px 18px;font:700 .9rem var(--mono);cursor:var(--cp);text-decoration:none;display:inline-block;margin:4px}
+.btn:hover{background:transparent;color:var(--bl)}
+.btn.o{background:none;color:var(--ink);border-color:var(--ln)}
+.btn.o:hover{border-color:var(--bl);color:var(--bl)}
+.lk{min-height:92vh;text-align:center;padding:30px 18px}
+.ic{font-size:5rem;line-height:1.2;display:block;margin:0 auto}
+#keybtn{background:none;border:0;cursor:var(--cp);animation:bob 1s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-8deg)}}
+.opening #keybtn{animation:pop 1s forwards}
+@keyframes pop{to{transform:scale(9) rotate(90deg);opacity:0}}
+.cd{font-size:clamp(2.2rem,11vw,4.8rem);color:var(--bl);text-shadow:0 0 22px #d4172a99}
+.bar{height:10px;border:1px solid var(--bl);max-width:420px;margin:16px auto}.bar i{display:block;height:100%;background:var(--bl);width:0}
+#unk{cursor:inherit;user-select:none;-webkit-tap-highlight-color:transparent}
+.gate input{background:#000;color:var(--ink);border:1px solid var(--bl);padding:10px;font:inherit;width:min(280px,80%)}
+.gate .err{color:var(--bl);min-height:1.5em}
+.by{display:inline-grid;font-weight:700;text-decoration:none;color:inherit}
+.by span{grid-area:1/1;transition:opacity .25s}
+.by .rev{opacity:0;color:var(--bl)}
+.by:hover .rev,.by:focus-visible .rev{opacity:1}
+.by:hover .a,.by:focus-visible .a{opacity:0}
+.byslot{margin-top:28px;font-size:.85rem}
+.tb{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--ln);color:var(--mut);font-size:.75rem}
+.hero{padding:54px 0 28px;text-align:center}
+.sub{color:var(--mut);max-width:560px;margin:0 auto 18px}
+.chip{display:inline-block;border:1px solid var(--bl);color:var(--bl);padding:6px 12px;font-size:.8rem;text-decoration:none;margin-bottom:10px}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.st{border:1px solid var(--ln);padding:14px;background:var(--pn)}.st b{display:block;font:900 1.9rem var(--hd);color:var(--bl)}
+h2{margin:64px 0 4px;font:900 1.7rem var(--hd);letter-spacing:.05em}
+h2::before{content:"> ";color:var(--bl)}
+.kick{color:var(--mut);margin:0 0 16px;font-size:.85rem}
+.card{background:var(--pn);border:1px solid var(--ln);padding:14px;transition:border-color .2s}
+.card:hover{border-color:var(--bl)}
+.card h3{margin:.4em 0 .2em;font-size:1rem}.card p{margin:0;color:var(--mut);font-size:.88rem}
+.lv{font-size:.7rem;color:var(--bl);border:1px solid var(--bl);padding:1px 7px}
+.fig{margin:0;background:var(--pn);border:1px solid var(--ln);position:relative;overflow:hidden}
+.fig img,.vs img{display:block;width:100%;cursor:var(--cp);transition:filter 1.4s,transform .5s}
+.fig img{height:300px;object-fit:cover;object-position:center 22%}
+.dc img{filter:blur(18px) grayscale(1) contrast(1.6)}
+.dc.in img{filter:none}
+.dc::after{content:"DECRYPTING…";position:absolute;inset:0;display:grid;place-items:center;color:var(--bl);background:rgba(0,0,0,.6);font-size:.8rem;letter-spacing:.25em;transition:opacity .6s 1s;pointer-events:none}
+.dc.in::after{opacity:0}
+.fig:hover img{transform:scale(1.03)}
+.fig figcaption{padding:10px 12px;font-size:.82rem}.fig figcaption b{color:var(--bl)}
+.vs{position:relative;border:1px solid var(--bl);margin:0;overflow:hidden}
+.vs .ov{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 12px;background:linear-gradient(transparent,#000d);font:900 clamp(1.3rem,6vw,3rem) var(--hd);display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
+.vs .ov i{color:var(--bl);font-style:normal}
+.memo{margin-top:12px;border-left:3px solid var(--bl)}
+.rx{background:var(--ink);color:var(--ink);cursor:var(--cp);padding:0 3px}
+.rx.show{background:none;color:var(--bl)}
+.tl{border-left:2px solid var(--bl);padding-left:16px;display:grid;gap:12px}.tl p{margin:0}
+details{background:var(--pn);border:1px solid var(--ln);padding:12px 14px;margin-bottom:8px}
+summary{cursor:var(--cp);font-weight:700}details p{margin:8px 0 0;color:var(--mut)}
+pre{margin:0;white-space:pre-wrap;font:.82rem/1.7 var(--mono);color:var(--mut)}
+.out{margin-top:10px;font-weight:700;color:var(--bl);min-height:1.5em}
+footer{padding:40px 0 60px;color:var(--mut);font-size:.82rem}
+.sec{background:none;border:0;color:var(--mut);font:inherit;font-size:.7rem;cursor:var(--cp);opacity:.45;margin-left:10px}
+.erase{animation:er .9s forwards;pointer-events:none}
+@keyframes er{20%{transform:translateX(-6px) skewX(8deg);filter:hue-rotate(90deg)}40%{transform:translateX(6px);opacity:.6}60%{opacity:1;filter:blur(2px)}100%{opacity:0;transform:scale(.92);filter:blur(12px)}}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#000;border:1px solid var(--bl);color:var(--bl);padding:10px 16px;z-index:60;font-size:.8rem;max-width:90vw;text-align:center}
+#boot{position:fixed;inset:0;background:#000;z-index:50;padding:max(20px,env(safe-area-inset-top)) 20px;font-size:.85rem;overflow:hidden;cursor:var(--cp)}
+#boot .ok{color:#7dff9b}#boot .wn{color:var(--bl)}
+#lb{position:fixed;inset:0;background:#000e;z-index:70;display:grid;place-items:center;padding:16px;cursor:var(--cp)}#lb img{max-width:100%;max-height:92vh}
+.case{max-width:720px;margin:0 auto;text-align:left}
+.case .t{text-align:center}
+.dos{border:1px solid var(--ln);background:var(--pn);padding:12px 14px;margin:14px 0}.dos p{margin:.5em 0}
+.cr{border:1px solid var(--ln);background:var(--pn);padding:8px;font-size:.82rem}
+.cr img,.ns{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;margin-bottom:6px}
+.ns{background:repeating-linear-gradient(0deg,#222 0 2px,#0a0a0a 2px 4px);display:grid;place-items:center;color:var(--bl);animation:nz .3s steps(3) infinite}
+@keyframes nz{50%{background-position:0 3px}}
+.cl{background:#0a0a10;border:1px solid var(--ln);font-size:.82rem}
+.cl .hd{padding:8px 12px;border-bottom:1px solid var(--ln);color:var(--mut);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cl .bd{padding:10px 12px;display:grid;gap:6px}
+.cl .m b{margin-right:6px}.cl .ban{color:var(--bl)}.cl .sys{color:var(--mut);font-style:italic}
+@media (prefers-reduced-motion:no-preference){.cl .m{opacity:0}.cl.in .m{animation:ci .35s forwards;animation-delay:calc(var(--i)*.6s)}@keyframes ci{from{opacity:0;transform:translateY(6px)}to{opacity:1}}}
+.wn{color:var(--bl);cursor:var(--cp);text-decoration:underline dotted}
+.tl [data-warn]{cursor:var(--cp);border-bottom:1px dotted #5a1c24}.tl [data-warn]:hover{color:var(--bl);text-shadow:0 0 8px var(--bl)}
+body.gx .stage.on{animation:gx .25s steps(2) infinite}
+@keyframes gx{0%{transform:none;filter:none}25%{transform:translate(-6px,2px) skewX(2deg);filter:hue-rotate(60deg) contrast(1.4)}50%{transform:translate(5px,-3px);filter:invert(.15) saturate(2)}75%{transform:translate(-3px,-2px) skewX(-3deg);filter:hue-rotate(-60deg)}}
+#warn{position:fixed;inset:0;background:#000d;z-index:80;display:grid;place-items:center;padding:20px;text-align:center}
+#warn .bx{border:2px solid var(--bl);background:#000;padding:28px 22px;max-width:520px;box-shadow:0 0 40px #d4172a88}
+#sw{position:fixed;inset:0;z-index:35;pointer-events:none;overflow:hidden}
+#sw span,#sw a{position:absolute;left:0;top:0;white-space:nowrap;font:900 var(--fs,1.5rem) var(--hd);color:var(--bl);text-shadow:0 0 10px var(--bl),0 0 26px #f00a;animation:swim var(--d,20s) linear infinite;animation-delay:var(--dl,0s);--o:.5;text-decoration:none}
+#sw a{pointer-events:auto;--o:.9;cursor:var(--cp)}
+#sw a:hover{animation-play-state:paused}
+@keyframes swim{0%{transform:translate(var(--x0),var(--y0)) rotate(var(--r));opacity:0}12%,88%{opacity:var(--o)}100%{transform:translate(var(--x1),var(--y1)) rotate(calc(var(--r) * -1));opacity:0}}
+@media (prefers-reduced-motion:reduce){#sw{display:none}}
+:root{--cd:url("data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='28'%20height='30'%20viewBox='0%200%2028%2030'%3E%3Cpath%20d='M0%203L0%2021L5%2016.5L8.5%2024.5L11.5%2023L8%2015.5L15%2015.5Z'%20fill='%233de0ff'%20fill-opacity='.7'/%3E%3Cpath%20d='M2%202L2%2020L7%2015.5L10.5%2023.5L13.5%2022L10%2014.5L17%2014.5Z'%20fill='%23ff2d44'%20stroke='%23000'%20stroke-width='1'/%3E%3C/svg%3E") 2 2,default;--cp:url("data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='28'%20height='30'%20viewBox='0%200%2028%2030'%3E%3Cpath%20d='M0%203L0%2021L5%2016.5L8.5%2024.5L11.5%2023L8%2015.5L15%2015.5Z'%20fill='%233de0ff'%20fill-opacity='.7'/%3E%3Cpath%20d='M2%202L2%2020L7%2015.5L10.5%2023.5L13.5%2022L10%2014.5L17%2014.5Z'%20fill='%23ff2d44'%20stroke='%23000'%20stroke-width='1'/%3E%3C/svg%3E") 2 2,pointer}
+html{cursor:var(--cd);scrollbar-color:#d4172a #0a0a10;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:#0a0a10}
+::-webkit-scrollbar-thumb{background:#d4172a;border:2px solid #0a0a10}::-webkit-scrollbar-thumb:hover{background:#ff3b4d}
+#ty{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:36;margin:0;animation:hb 1.4s ease-in-out infinite}
+@keyframes hb{50%{transform:translateX(-50%) scale(1.07)}}
+#vbar{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:45;display:flex;align-items:center;gap:8px;background:#000c;border:1px solid var(--bl);border-radius:99px;padding:4px 12px 4px 6px;box-shadow:0 0 14px #d4172a55}
+#mute{background:none;border:0;font-size:1.2rem;cursor:var(--cp);padding:2px 6px;line-height:1}
+#vol{width:90px;accent-color:#d4172a;cursor:var(--cp)}
+.pl{display:flex;align-items:center;gap:12px;border:1px solid var(--ln);background:#0a0a10;padding:10px}
+.pb{width:42px;height:42px;flex:none;border-radius:50%;border:1px solid var(--bl);background:none;color:var(--bl);font-size:1rem;cursor:var(--cp)}
+.pb:hover{background:var(--bl);color:#fff}
+.pi{flex:1;min-width:0;font-size:.82rem}.pi b{color:var(--bl)}
+.pr{height:6px;background:var(--ln);margin-top:8px;cursor:var(--cp)}.pr i{display:block;height:100%;width:0;background:var(--bl)}
+.pt{color:var(--mut);font-size:.72rem;white-space:nowrap}
+#tr{margin-top:14px;text-align:center;font:900 clamp(2.2rem,10vw,3.6rem) var(--hd);letter-spacing:.06em;color:var(--bl);text-shadow:0 0 12px var(--bl),0 0 32px #f00;animation:pul 1.1s ease-in-out infinite;cursor:var(--cp)}
+@keyframes pul{50%{opacity:.55;text-shadow:0 0 22px var(--bl),0 0 50px #f00}}
+#tp{position:fixed;inset:0;background:#000e;z-index:75;display:grid;place-items:center;padding:16px;overflow:auto}
+#tp div{display:grid;gap:14px;justify-items:center;text-align:center}
+#tp img{max-width:100%;max-height:78vh;border:2px solid var(--bl);box-shadow:0 0 40px #d4172a}
+#cur{position:fixed;left:0;top:0;width:26px;height:28px;pointer-events:none;z-index:9999;display:none;will-change:transform;transition:opacity .15s}
+html.cx #cur{display:block}
+html.cx,html.cx *{cursor:none!important}
+#cur svg{position:absolute;left:0;top:0;width:24px;height:26px;overflow:visible;filter:drop-shadow(0 0 4px #d4172a)}
+#cur .c0{fill:#ff2d44;stroke:#000;stroke-width:1}
+#cur .c1{fill:#3de0ff;opacity:.75;animation:cg1 .9s steps(1) infinite}
+#cur .c2{fill:#fff;opacity:0;animation:cg2 1.7s steps(1) infinite}
+#cur.h .c0{fill:#ff7a88}#cur.h .c1{animation-duration:.22s}#cur.h .c2{animation-duration:.6s}
+@keyframes cg1{0%,100%{transform:translate(-2px,1px);clip-path:inset(0)}30%{transform:translate(-4px,-1px);clip-path:inset(0 0 55% 0)}60%{transform:translate(3px,1px);clip-path:inset(45% 0 0 0)}}
+@keyframes cg2{0%,88%,100%{opacity:0}90%{opacity:.85;transform:translate(3px,0);clip-path:inset(20% 0 55% 0)}95%{opacity:.85;transform:translate(-3px,0);clip-path:inset(60% 0 10% 0)}}
+.last{border-left:3px solid var(--bl);padding-left:14px;color:var(--bl)}
+.ur{text-align:center;font:900 1.7rem var(--hd);letter-spacing:.25em;margin:30px 0 6px;color:var(--bl)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<div id="boot" hidden></div>
+<div id="cur" aria-hidden="true"><svg class="c1" viewBox="0 0 24 26"><path d="M2 2L2 20L7 15.5L10.5 23.5L13.5 22L10 14.5L17 14.5Z"/></svg><svg class="c0" viewBox="0 0 24 26"><path d="M2 2L2 20L7 15.5L10.5 23.5L13.5 22L10 14.5L17 14.5Z"/></svg><svg class="c2" viewBox="0 0 24 26"><path d="M2 2L2 20L7 15.5L10.5 23.5L13.5 22L10 14.5L17 14.5Z"/></svg></div>
+<div id="lb" hidden><img alt=""></div>
+<div id="warn" hidden><div class="bx"><div class="rec">⚠ WARNING ⚠</div><h3 class="gl s" data-t="DO NOT SEARCH THE URANUS INCIDENT">DO NOT SEARCH THE URANUS INCIDENT</h3><p class="mut">You were not supposed to find this. They are watching the search bar.</p><button class="btn" id="wok">OK</button></div></div>
+<div id="sw" hidden></div>
+<button id="ty" class="btn" hidden>Thank you ❤️</button>
+<div id="tp" hidden><div><img data-i="traitor" alt="Antonio, the traitor"><button class="btn" id="tpb">URANUS INCIDENT TRAITOR</button></div></div>
+<div id="vbar" hidden><button id="mute" aria-label="Mute">🔊</button><input id="vol" type="range" min="0" max="100" value="60" aria-label="Volume"></div>
+
+<section id="s1" class="stage lk on">
+ <p class="rec">TOP SECRET // LEAKED // DO NOT DISTRIBUTE</p>
+ <h1 class="gl" data-t="THE TONIO FILES">THE TONIO FILES</h1>
+ <span id="lockic" class="ic">🔒</span>
+ <button id="keybtn" class="ic" hidden aria-label="Turn the key">🔑</button>
+ <div class="cd" id="cd">00:00:00:00</div>
+ <div class="mut">DAYS : HRS : MIN : SEC</div>
+ <div class="bar"><i id="bar"></i></div>
+ <p id="st"></p>
+ <p class="mut">169 files intercepted. Source: <span id="unk">unknown</span>.</p>
+ <div class="gate" id="kp" hidden><input id="kpw" type="password" autocomplete="off" aria-label="Password"> <button class="btn" id="kgo">Unlock</button><div class="err" id="kmsg"></div></div>
+ <div class="byslot"></div>
+</section>
+
+<section id="s2" class="stage"><div class="w">
+ <div class="tb"><span><span class="rec">● REC</span> TONIO_FILES // SESSION 0x7F3A</span><span id="clk"></span><span>169/169 FILES DECRYPTED</span></div>
+ <div class="hero">
+  <h1 class="gl" data-t="THE TONIO FILES">THE TONIO FILES</h1>
+  <p class="sub">169 files. One subject. Nobody was supposed to see this. Somebody wanted you to.</p>
+  <a class="chip" href="https://www.twitch.tv/antonioliv3" target="_blank" rel="noopener">Is Antonio live right now? PROBABLY.</a><br>
+  <a class="btn" href="#vault">Open the vault</a><a class="btn o" href="#vs">The 1v1</a>
+ </div>
+ <div class="g">
+  <div class="st"><b>3h 12m</b>Longest “five more minutes”</div>
+  <div class="st"><b>47</b>“Last games” this week</div>
+  <div class="st"><b>4</b>Mods who know the truth</div>
+ </div>
+ <h2 id="pedia">Classified index</h2><p class="kick">Clearance required. You have it. Nobody knows why.</p><div class="g" id="pd"></div>
+ <h2 id="vs">The 1v1 the world needed</h2><p class="kick">Antonio vs Jokic. The twins. Announced, hyped, never played.</p>
+ <figure class="vs dc"><img class="zoom" data-i="vs" alt="Antonio and Jokic face to face"><div class="ov"><span>JOKIC</span><i>VS</i><span>ANTONIO</span></div></figure>
+ <div class="card memo"><b>INTERNAL MEMO // CONFIDENTIAL</b>
+  <p>The match was announced, hyped for months and never played. No tickets. No court. No refunds. <span class="rx">It was staged to pull every eye away from the Uranus Incident.</span></p>
+  <p>Status: <b>NEVER HAPPENED</b>. Winner: <span class="rx">undetermined, which is exactly what he wanted</span>.</p></div>
+ <h2 id="vault">The vault</h2><p class="kick">9 files recovered. Tap a file to open it.</p><div class="g" id="vl"></div>
+ <h2 id="lore">Trial logs</h2><p class="kick">Reconstructed from the fog.</p><div class="tl" id="tl"></div>
+ <h2 id="tools">Tools</h2>
+ <div class="g">
+  <div class="card"><h3>Role scanner</h3><p>Which DBD role is Antonio today?</p><button class="btn" id="t1">Scan</button><div class="out" id="o1"></div></div>
+  <div class="card"><h3>Excuse generator</h3><p>Why isn’t Antonio live?</p><button class="btn" id="t2">Generate</button><div class="out" id="o2"></div></div>
+ </div>
+ <h2>Intercepted chat</h2>
+ <div class="card"><pre>[chat] &lt;Fossil&gt; we don’t talk about Uranus
+[chat] &lt;Rogue&gt; i can neither confirm nor deny
+[chat] &lt;Antonio&gt; it was already like that when i got here
+[chat] &lt;the Entity&gt; is anyone moderating this?
+[chat] &lt;Hog Rider&gt; nice smile, Antonio.
+[chat] &lt;???&gt; why does chat go quiet every time someone says 2017</pre></div>
+ <h2 id="faq">Things people Google</h2><div id="fq"></div>
+ <footer>Unofficial. Not run by Antonio. <span class="byslot" style="margin:0"></span><button class="sec" id="secret">Secret link</button></footer>
+</div></section>
+
+<section id="s3" class="stage lk">
+ <div class="gate" id="gate">
+  <p class="rec">RESTRICTED AREA // MODS ONLY</p>
+  <h1 class="gl" data-t="SECRET MISSION">SECRET MISSION</h1>
+  <p>Enter the password to open the folder.</p>
+  <p class="mut">Hint: it’s the operation codename. Ask a mod.</p>
+  <p class="rec">WARNING: 3 TRIES ONLY. THEN THE MISSION LOCKS ITSELF.</p>
+  <input id="pw" type="password" autocomplete="off" aria-label="Password"> <button class="btn" id="go">Open</button>
+  <div class="err" id="msg"></div>
+  <p class="mut" id="left"></p>
+  <p><button class="btn o" id="back1">Back to the files</button></p>
+ </div>
+ <div class="case" id="case" hidden>
+  <p class="rec t">CASE FILE 7-URA-NUS // 2017 // EYES ONLY // CLEARANCE: MODS</p>
+  <h1 class="gl s t" data-t="SECRET MISSION: THE URANUS INCIDENT" style="display:block">SECRET MISSION: THE URANUS INCIDENT</h1>
+  <div class="dos"><b>Briefing</b><p>In 2017, scientists found a creature in the clouds of Uranus. It was spreading to every planet, and Earth was next. It only reacted to five specific people. Rogue was already there, studying it. Four more were sent to join him. One of them had other plans.</p></div>
+  <div class="dos"><b>THE CREATURE // SPECIMEN U-7</b>
+   <p>Location: a deep pit in the clouds of Uranus. Threat level: <span class="rx">asleep, mostly</span>.</p>
+   <p>It sleeps about twenty hours a day. Its snoring can be picked up on comms from orbit. When it is awake it goes quiet, and that is worse.</p>
+   <p><b>Rogue’s field notes</b> <span class="mut">(radioed to the crew before Day 5. Rogue was already on site and studied it first.)</span></p>
+   <p>1. “It sleeps a lot. Do not wake it.”<br>2. “It only reacts to five specific people. I’m one of them.”<br>3. “It does not like being laughed at.”<br>4. “It keeps something from everyone who gets close. Hair, mostly.”<br>5. “If it ever stops snoring, count the crew.”</p></div>
+  <figure class="fig dc"><img class="zoom" data-i="grp" alt="Four astronauts in the ship" style="height:auto"><figcaption><b>RECOVERED FOOTAGE: URANUS MISSION 101.</b> Faces blurred by order of the mods. Rogue is not in the shot.</figcaption></figure>
+  <div class="dos"><b>Crew</b><div class="g" style="margin-top:8px">
+   <div class="cr"><img data-i="c_ant" alt="Antonio"><b>Antonio</b><br>Commander. Status: the traitor. Pushed Rogue. Took the only escape pod. Bald. Wears a wig.</div>
+   <div class="cr"><img data-i="c_kil" alt="KILLER_EG"><b>KILLEReg</b><br>Navigator. Found the CCTV footage, told the crew and bugged the escape pod.</div>
+   <div class="cr"><img data-i="c_bio" alt="BioBakies"><b>BioBakies</b><br>Comms. Vanished mid-sentence. Heard in the vents.</div>
+   <div class="cr"><img data-i="c_fos" alt="Fossil"><b>Fossil</b><br>Science. Found facing a wall. Says it’s fine.</div>
+   <div class="cr"><div class="ns">NO SIGNAL</div><b>Rogue</b><br>Advance scout. Pushed in on Day 5. Not heard from since. Or was he?</div></div></div>
+  <div class="dos"><b>Mission log</b> <span class="mut">(tap the black bars)</span>
+   <p>Day 1. Launch. Four on board: Antonio, KILLEReg, BioBakies and Fossil. The mission needs five. Antonio, on comms: “Why does the mission state it needs 5 while it’s only the 4 of us? Where is the last guy?” Mission Control: “He’s in Uranus.” The crew laughs at him. <span class="rx">That’s when it started.</span></p>
+   <p>Day 3. Passed Saturn. Fossil asked to stop so he could play Fortnite. BioBakies leaned in: “Yo Fossil, give me a skin bruh. If I was the commander I would’ve let you play Fortnite if you give me a skin.” Antonio, the actual commander, denied the request. He has not spoken in two days.</p>
+   <p>Day 5. Arrived at Uranus. Rogue, the fifth, is already there, studying the creature at the edge of a pit. Antonio walks up and asks Rogue to follow him on TikTok. Rogue: “That’s TikASS. F*** that app.” <span class="rx">That’s when Antonio pushed him in.</span> An hour later Antonio comes back to check. He finds only blood. He thinks it’s all over. He walks back smiling, and completely bald.</p>
+   <p>Day 6. Antonio keeps handing the crew random jobs: counting screws, sorting cables by color, polishing a window that is not dirty. It feels like he’s hiding something. Fossil and BioBakies volunteer to keep him busy while KILLEReg quietly investigates Rogue’s disappearance.</p>
+   <p>Day 7. Everything seems fine. Then KILLEReg pulls the CCTV and finds the footage of the pit. He tells the rest of the crew what Antonio did. The crew agrees they have to do something. <span class="rx">KILLEReg secretly puts a tracker on the escape pod.</span></p>
+   <p>Day 8. The crew confronts Antonio. He runs for the only escape pod and leaves Uranus without them, with one last gesture for the crew (Exhibit B). The tracker on the pod pings, and the crew follows the signal to track Antonio down. They stay safe. The star map renames every planet “Antonio’s house” as he goes. <span class="rx">He has worn a wig ever since. It is not a wig. It blinks.</span></p>
+   <p>Day 9. The lights flicker. The intercom plays “one last game” in a voice that isn’t Antonio’s. BioBakies vanishes mid-sentence on comms: “guys, I think—”. His headset is still warm. Fossil is found facing a wall, saying “it’s fine.”</p>
+   <p>Day 10. KILLEReg gets the ship home. Return manifest: four launched, four returned. Nobody will say who sat in the fourth seat.</p>
+   <p>Aftermath. The scientists buried the case. Antonio told everyone he saw nothing. KILLEReg hacked Antonio’s streams and began leaking pictures of his bald head to drag the world’s attention back to Uranus. Chatters who ask about it get banned. (Exhibits A to C.)</p></div>
+  <div class="dos"><b>Antonio’s statement to the scientists</b><p>“I went to grab supplies and saw the creature eating Rogue. I had to escape in the pod. I don’t know what happened to the rest of the crew.”</p><p><span class="rx">Statement does not match the CCTV.</span></p></div>
+  <div class="dos"><b>Evidence</b><div class="g" style="margin-top:8px">
+   <figure class="fig dc"><img class="zoom" data-i="hat" alt="Antonio taking his cap off at his desk" style="height:340px;object-position:20% 30%"><figcaption><b>EXHIBIT A.</b> Pulled from Antonio’s own stream when KILLEReg hacked it. The first of the bald-head leaks, released to drag the Uranus Incident back into the spotlight.</figcaption></figure>
+   <figure class="fig dc"><img class="zoom" data-i="finger" alt="Antonio’s farewell gesture" style="height:340px;object-position:center 75%"><figcaption><b>EXHIBIT B.</b> Antonio’s farewell gesture to the crew as he escaped alone in the pod.</figcaption></figure></div>
+   <p class="mut" style="margin-top:14px"><b style="color:var(--bl)">EXHIBIT C.</b> Chat log recovered from a deleted VOD.</p>
+   <div class="cl"><div class="hd"><span>antonioliv3 // CHAT LOG</span><span>VOD DELETED</span></div><div class="bd">
+   <div class="m" style="--i:0"><b style="color:#ff7ac6">Telestobutbetter:</b>tell us about the Uranus mission in 2017</div>
+   <div class="m" style="--i:1"><b style="color:#ffd166">KILLIX:</b>WHAT HAPPENED IN 2017</div>
+   <div class="m" style="--i:2"><b style="color:#7dff9b">Tiggy:</b>chat why is nobody allowed to say Uranus</div>
+   <div class="m" style="--i:3"><b style="color:#8ab4ff">SUPE:</b>ANTONIO WHERE IS ROGUE</div>
+   <div class="m" style="--i:4"><b style="color:#ff9f5a">evl818:</b>i just want answers</div>
+   <div class="m" style="--i:5"><b style="color:var(--bl)">antonioliv3 [BROADCASTER]:</b>WE DON’T TALK ABOUT IT!!!</div>
+   <div class="m ban" style="--i:6">⛔ Telestobutbetter was permanently banned from chat.</div>
+   <div class="m ban" style="--i:7">⛔ KILLIX was permanently banned from chat.</div>
+   <div class="m ban" style="--i:8">⛔ Tiggy was permanently banned from chat.</div>
+   <div class="m ban" style="--i:9">⛔ SUPE was permanently banned from chat.</div>
+   <div class="m ban" style="--i:10">⛔ evl818 was permanently banned from chat.</div>
+   <div class="m sys" style="--i:11">antonioliv3 deleted this VOD.</div>
+   </div></div></div>
+  <div class="dos"><b>Audio evidence</b> <span class="mut">(headphones recommended. do not turn this up.)</span><div id="aud" style="margin-top:10px;display:grid;gap:10px"></div></div>
+  <div class="dos last"><b>Last transmission</b><p>“Tell chat it wasn’t my fault.” Antonio</p></div>
+  <div class="dos"><b>ADDENDUM // LEVEL 6</b><p>Rogue climbed out of the pit. He escaped Uranus and returned to Earth under a fake identity. He goes online as <span class="rx">HOG RIDER</span>. Yes, the mod in Antonio’s chat. <span class="rx">He has been watching Antonio from the mod list ever since.</span></p></div>
+  <p class="ur">URANUS REMEMBERS</p>
+  <p class="mut t">Official statement from the mods: we deny everything.</p>
+  <div class="dos" id="leak"><b>LEAKED AUDIO // SOURCE: UNKNOWN</b> <span class="mut">Antonio, after the crew confronted him with the CCTV footage.</span><div id="leakpl" style="margin-top:10px"></div><div id="tr" hidden>TRAITOR!!!</div></div>
+  <p class="t"><button class="btn o" id="back2">Back to the files</button></p>
+ </div>
+ <div class="byslot"></div>
+</section>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),pad=n=>String(n).padStart(2,"0"),pick=a=>a[Math.floor(Math.random()*a.length)];
+const UNLOCK_AT="2026-12-14T18:00:00Z",PWS=["gasgiant","subject07uranus"],KEYPW="baldtonioasstr";
+let T=new Date(UNLOCK_AT).getTime();if(location.hash==="#preview")T=Date.now()+8000;
+const S=T-7*864e5,norm=v=>v.toLowerCase().replace(/[^a-z0-9]/g,"");
+const IMG={"selfie": "assets/img/selfie.jpg", "fit": "assets/img/fit.jpg", "grp": "assets/img/grp.jpg", "buff": "assets/img/buff.jpg", "luna": "assets/img/luna.jpg", "cap": "assets/img/cap.jpg", "sahour": "assets/img/sahour.jpg", "vs": "assets/img/vs.jpg", "dead": "assets/img/dead.jpg", "c_ant": "assets/img/c_ant.jpg", "c_kil": "assets/img/c_kil.jpg", "c_fos": "assets/img/c_fos.jpg", "c_bio": "assets/img/c_bio.jpg", "smile": "assets/img/smile.jpg", "pose": "assets/img/pose.jpg", "finger": "assets/img/finger.jpg", "hat": "assets/img/hat.jpg", "traitor": "assets/img/traitor.jpg"};
+const BY='Made by <a class="by" href="https://www.youtube.com/@ikiller_eg" target="_blank" rel="noopener" aria-label="Made by KILLER_EG"><span class="a">Anonymous</span><span class="rev">KILLER_EG</span></a>';
+$$(".byslot").forEach(e=>e.innerHTML=BY);
+const AUD={"sleeping": "assets/audio/sleeping.mp3", "audio": "assets/audio/audio.mp3", "growl": "assets/audio/growl.mp3", "leak": "assets/audio/leak.mp3"};
+let VOL=.6,MUTED=false,AC,mg,ambOn=0,ambT,DUCK=0;const CL=[];
+const fmt=s=>isFinite(s)?Math.floor(s/60)+":"+pad(Math.floor(s%60)):"0:00";
+function applyVol(){const v=MUTED?0:VOL;if(mg)mg.gain.setTargetAtTime(v*.7*(DUCK?.3:1),AC.currentTime,.15);CL.forEach(a=>{a.volume=v});$("#mute").textContent=MUTED||!VOL?"🔇":VOL>.5?"🔊":"🔉"}
+function syncBtns(){$$(".pb").forEach((b,i)=>{b.textContent=CL[i]&&!CL[i].paused&&!CL[i].ended?"⏸":"▶"});DUCK=CL.some(a=>!a.paused&&!a.ended)?1:0;applyVol()}
+function blip(){if(!ambOn||!AC)return;const t=AC.currentTime,r=Math.random();
+ if(r<.4){[0,.35].forEach(d=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(70,t+d);o.frequency.exponentialRampToValueAtTime(35,t+d+.3);g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.5,t+d+.03);g.gain.exponentialRampToValueAtTime(.0001,t+d+.5);o.connect(g);g.connect(mg);o.start(t+d);o.stop(t+d+.6)})}
+ else if(r<.75){const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=900+Math.random()*900;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.1,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+3);o.connect(g);g.connect(mg);o.start(t);o.stop(t+3.2)}
+ else{const o=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain();o.type="sawtooth";o.frequency.setValueAtTime(110,t);o.frequency.linearRampToValueAtTime(70,t+4);f.type="bandpass";f.frequency.value=400;f.Q.value=8;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.22,t+2);g.gain.linearRampToValueAtTime(.0001,t+4.5);o.connect(f);f.connect(g);g.connect(mg);o.start(t);o.stop(t+4.6)}
+ ambT=setTimeout(blip,4000+Math.random()*6000)}
+function ambStart(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();mg=AC.createGain();mg.gain.value=0;mg.connect(AC.destination);
+ const lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=240;lp.Q.value=5;lp.connect(mg);
+ [41.2,55,55.5,82.4].forEach(f=>{const o=AC.createOscillator(),g=AC.createGain();o.type="sawtooth";o.frequency.value=f;g.gain.value=.07;o.connect(g);g.connect(lp);o.start()});
+ const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=.07;lg.gain.value=130;l.connect(lg);lg.connect(lp.frequency);l.start();
+ const n=AC.createBufferSource(),b=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;n.buffer=b;n.loop=true;
+ const bp=AC.createBiquadFilter(),ng=AC.createGain();bp.type="bandpass";bp.frequency.value=500;bp.Q.value=.7;ng.gain.value=.05;n.connect(bp);bp.connect(ng);ng.connect(mg);n.start();
+ const l2=AC.createOscillator(),l2g=AC.createGain();l2.frequency.value=.05;l2g.gain.value=300;l2.connect(l2g);l2g.connect(bp.frequency);l2.start()}
+ AC.resume();ambOn=1;applyVol();clearTimeout(ambT);ambT=setTimeout(blip,2500)}catch(e){}}
+function ambStop(){ambOn=0;clearTimeout(ambT);CL.forEach(a=>a.pause());DUCK=0;if(AC&&mg){mg.gain.setTargetAtTime(0,AC.currentTime,.25);setTimeout(()=>{if(!ambOn)AC.suspend()},1200)}}
+$("#mute").onclick=()=>{MUTED=!MUTED;if(!MUTED&&!VOL){VOL=.3;$("#vol").value=30}applyVol()};
+$("#vol").oninput=e=>{VOL=e.target.value/100;MUTED=false;applyVol()};
+document.addEventListener("visibilitychange",()=>{if(!AC)return;if(document.hidden)AC.suspend();else if(ambOn)AC.resume()});
+const AU=[["sleeping","A-1","The creature, asleep. Recorded by Rogue on Day 2."],["audio","A-2","Recorded at the edge of the pit. It was awake for this one."],["growl","A-3","Pit microphone, Day 5. Seconds before the incident."],["leak","LEAK","Antonio’s response when the crew confronted him with the CCTV footage."]];
+const row=(a,i)=>`<div class="pl"><button class="pb" data-k="${i}" aria-label="Play ${a[1]}">▶</button><div class="pi"><b>${i<3?"EVIDENCE "+a[1]:"LEAKED AUDIO"}</b> ${a[2]}<div class="pr" data-k="${i}"><i></i></div></div><span class="pt">0:00</span></div>`;
+$("#aud").innerHTML=AU.slice(0,3).map(row).join("");$("#leakpl").innerHTML=row(AU[3],3);
+AU.forEach((a,i)=>{const e=new Audio(AUD[a[0]]);e.preload="metadata";CL.push(e);
+ e.ontimeupdate=()=>{const p=$$(".pl")[i];p.querySelector(".pr i").style.width=(e.duration?e.currentTime/e.duration*100:0)+"%";p.querySelector(".pt").textContent=fmt(e.currentTime)+" / "+fmt(e.duration)};
+ e.onloadedmetadata=e.ontimeupdate;e.onended=e.onpause=e.onplay=syncBtns;if(i===3)e.addEventListener("ended",()=>{$("#tr").hidden=false})});
+applyVol();
+function show(id){$$(".stage").forEach(e=>e.classList.toggle("on",e.id===id));document.title=id==="s2"?"TONIO_FILES // DECRYPTED":id==="s3"?"RESTRICTED":"THE TONIO FILES";$("#vbar").hidden=id!=="s3";id==="s3"?ambStart():ambStop();scrollTo(0,0)}
+function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+const BL=["root@fog:~# sudo decrypt tonio_files --all","[ OK ] bypassing the Entity firewall","[ OK ] 169 files recovered","[ OK ] mods notified: negative","[ !! ] something is watching this session","ACCESS GRANTED"];
+function boot(){const b=$("#boot");b.hidden=false;b.innerHTML="";let i=0;const fin=()=>{b.hidden=true};b.onclick=fin;
+ (function nx(){if(b.hidden)return;if(i>=BL.length){setTimeout(fin,500);return}const l=document.createElement("div");l.className=/OK/.test(BL[i])?"ok":/!!/.test(BL[i])?"wn":"";l.textContent=BL[i++];b.appendChild(l);setTimeout(nx,380)})()}
+function go2(){show("s2");boot()}
+show("s1");
+function tick(){const d=Math.max(0,T-Date.now()),s=Math.floor(d/1e3),done=d===0;
+ $("#cd").textContent=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60].map(pad).join(":");
+ $("#bar").style.width=Math.min(100,Math.max(0,(Date.now()-S)/(T-S)*100))+"%";
+ $("#keybtn").hidden=!done;$("#lockic").hidden=done;
+ $("#st").textContent=done?"DECRYPTION COMPLETE. KEY GENERATED.":"DECRYPTING… DO NOT CLOSE THIS TAB";
+ $("#clk").textContent=new Date().toTimeString().slice(0,8)}
+setInterval(tick,250);tick();
+$("#keybtn").onclick=()=>{$("#s1").classList.add("opening");setTimeout(()=>{$("#s1").classList.remove("opening");go2()},1100)};
+$("#unk").onclick=()=>{$("#kp").hidden=false;$("#kpw").focus()};
+function early(){if(norm($("#kpw").value)===KEYPW){$("#kmsg").style.color="#7dff9b";$("#kmsg").textContent="ACCESS GRANTED. DECRYPTING…";setTimeout(()=>{$("#kp").hidden=true;go2()},700)}else{$("#kmsg").textContent="ACCESS DENIED."}}
+$("#kgo").onclick=early;$("#kpw").onkeydown=e=>{if(e.key==="Enter")early()};
+
+const PD=[["One last game",1,"Never the last game. The Entity has stopped counting."],["Five more minutes",1,"A unit of time lasting roughly 45 real minutes."],["Camping",2,"Standing near a hook and calling it strategy."],["The mods",2,"Loyal operatives who moderate chat and know too much. KILLEReg, BioBakies, Fossil, Rogue."],["Hog Rider",3,"A mod in Antonio’s chat. Joined right after Uranus. Strangely familiar."],["The leak",3,"Source: unknown. Metadata says it was uploaded before it was written. (It was Anonymous.)"],["The Entity",4,"Watches every trial. Moderates nothing. Claims to be a mod. Has been in every chat since 2017."],["The wig",4,"It is not a wig. Do not stare at it."],["The Uranus Incident",5,"Details classified. Do not ask the mods.",1],["Antonio",5,"Subject of the files. Rarity: extremely Antonio."]];
+$("#pd").innerHTML=PD.map(p=>`<div class="card"${p[3]?" data-ur":""}><span class="lv">CLEARANCE ${p[1]}</span><h3>${p[0]}</h3><p>${p[2]}</p></div>`).join("");
+const VL=[["selfie","#0001","Day 1 of the selfie streak. The streak did not survive the trial."],["fit","#0002","Legendary fit. Total cost: $53.96. Dignity sold separately."],["buff","#0003","The face he makes right before tunneling someone off first hook."],["luna","#0004","Spotted at a theme park gate. Lasers confirmed. Nobody asked."],["cap","#0005","Hat backwards, lobby forwards. Seconds before “one last game.”"],["sahour","#0006","Alias: ANTON TON SAHOUR. Armed. Wanted in three fogs."],["dead","#0007","Subject reacts to the leak date being announced."],["smile","#0008","Antonio, four seconds after Rogue went down. Note the smile."],["pose","#0009","Same lean, different energy. The pose-off nobody asked for."]];
+$("#vl").innerHTML=VL.map(v=>{const s=v[0]==="smile";return `<figure class="fig dc"${s?' id="smile"':""}><img${s?' style="cursor:var(--cp);object-position:center top"':' class="zoom"'} data-i="${v[0]}" alt="${v[1]}"><figcaption${s?' id="smcap"':""}><b>${v[1]}</b> ${v[2]}</figcaption></figure>`}).join("");
+const LORE=["Trial 001. Antonio goes live for the first time. Three viewers. Two are mods. One was never identified.","Trial 002. The “one last game” era begins. Chat notices the timestamps do not add up.","Trial 003. The 2017 Uranus mission file was archived the same night it was written. Five hard drives failed at 3:07 AM. Nobody asks who was awake.","Trial 004. The files leak. Chat is in shambles. Somebody gets hooked. Somebody gets banned.","Trial 005. Classified. Find the secret link at the bottom of this page. You will need a password. Ask a mod."];
+$("#tl").innerHTML=LORE.map((t,i)=>`<p${i===4?" data-ur":i===2?" data-warn=\"a\"":""}>${t}</p>`).join("");
+const FQ=[["Is Antonio really the best streamer?","Scientists are divided. The mods are not."],["Why does Antonio say “last game” and keep playing?","Nobody knows. The files are inconclusive."],["What happened on Uranus?","No comment. Please stop asking.",1],["Who leaked the Tonio Files?","Anonymous. Allegedly."],["Is Antonio wearing a wig?","No comment. Please don’t stare at it."],["Why do the hard drives always fail at 3:07 AM?","Coincidence. (It is not a coincidence.)"]];
+$("#fq").innerHTML=FQ.map(q=>`<details${q[2]?" data-ur":""}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("");
+$$("[data-i]").forEach(e=>e.src=IMG[e.dataset.i]);
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.25});
+$$(".dc,.cl").forEach(e=>io.observe(e));
+const seen={a:0,b:0};let swimOn=0;
+function thank(){$("#sw").innerHTML="";$("#sw").hidden=true;$("#ty").hidden=false}
+$("#ty").onclick=()=>{$("#ty").hidden=true};
+$("#tpb").onclick=()=>{document.body.classList.add("gx");setTimeout(()=>{document.body.classList.remove("gx");$("#tp").hidden=true},600)};
+function warn(k){seen[k]=1;document.body.classList.add("gx");setTimeout(()=>{$("#warn").hidden=false},700)}
+$("#wok").onclick=()=>{document.body.classList.remove("gx");$("#warn").hidden=true;if(seen.a&&seen.b)swim()};
+const SW=["WHY?","INCIDENT?","WAS IT ALL FAKE?","IS THAT A WIG?","HE’S NOT TALKING...","PUSHED?","CCTV FOOTAGE","WHERE IS ROGUE?","WE DON’T TALK ABOUT IT","WHAT HAPPENED IN 2017?","FOURTH SEAT?","NOT A WIG","YT"];
+function swim(){if(swimOn)return;swimOn=1;const c=$("#sw");c.hidden=false;const r=n=>Math.random()*n;
+ SW.forEach(w=>{const y=w==="YT",e=document.createElement(y?"a":"span");
+  if(y){e.href="https://www.youtube.com/@ikiller_eg";e.target="_blank";e.rel="noopener";e.textContent="SUBSCRIBE TO KILLER_EG ON YOUTUBE ❤️";e.onclick=()=>setTimeout(thank,60)}else e.textContent=w;
+  e.style.cssText=`--x0:${r(90)-10}vw;--y0:${r(100)}vh;--x1:${r(90)-10}vw;--y1:${r(100)}vh;--r:${r(20)-10}deg;--fs:${y?1.3:1.2+r(2)}rem;--d:${16+r(14)}s;--dl:-${r(20)}s`;
+  c.appendChild(e)})}
+let SMI=0;const SMC=["<b>#0008</b> Antonio, four seconds after Rogue went down. Note the smile.","<b>#0008</b> Just a nice smile. Nothing to see here.","<b>#0008</b> A man enjoying a car ride. Completely normal.","<b>#0008</b> This photo was taken at a birthday party. Please move along.","<b>#0008</b> Wholesome. Please stop looking at it."];
+document.addEventListener("click",e=>{
+ if(e.target.closest("#tr"))$("#tp").hidden=false;
+ const pb=e.target.closest(".pb");if(pb){const i=+pb.dataset.k,a=CL[i];if(a.paused){CL.forEach((x,j)=>{if(j!==i)x.pause()});a.play().catch(()=>{})}else a.pause()}
+ const pr=e.target.closest(".pr");if(pr){const a=CL[+pr.dataset.k];if(a.duration){const r=pr.getBoundingClientRect();a.currentTime=(e.clientX-r.left)/r.width*a.duration}}
+ const wz=e.target.closest("[data-warn]");if(wz&&!document.body.classList.contains("gx"))warn(wz.dataset.warn);
+ const u=e.target.closest("[data-ur]");
+ if(u&&!u.classList.contains("erase")){u.classList.add("erase");toast("ENTRY ERASED. SOMEONE IS TRYING TO CLEAR THIS FROM EXISTENCE.");setTimeout(()=>u.remove(),900)}
+ if(e.target.matches("img.zoom")){$("#lb img").src=e.target.src;$("#lb").hidden=false}
+ else if(e.target.closest("#lb"))$("#lb").hidden=true;
+ if(e.target.closest("#smile")){SMI=(SMI+1)%SMC.length;$("#smcap").innerHTML=SMC[SMI]}
+ if(e.target.classList.contains("rx"))e.target.classList.toggle("show")});
+
+$("#t1").onclick=()=>{$("#o1").textContent=pick(["Survivor. Unhooks nobody.","Killer. Camps the hook.","Medkit main. Heals himself in the corner.","Flashlight clicker. Lasts four seconds.","The Entity, disguised as a mod."])};
+$("#t2").onclick=()=>{const o=$("#o2");if(Math.random()<.22)o.innerHTML='<span class="wn" data-warn="b">ASK ABOUT URANUS THE INCIDENT!!!</span>';else o.textContent=pick(["He went to vape.","Quick break. He went to vape. It has been 40 minutes.","He’s grabbing a drink. For the fifth time.","His mom said dinner is ready.","He’s in the bathroom scrolling TikTok.","The lobby is “almost ready.” (He is still in the menu.)","He’s looking for his headset. It’s on his head.","One last game, then he goes live.","He’s hunting for his charger. It’s in his hand.","Classified. Ask a mod."])};
+$("#secret").onclick=()=>show("s3");
+const MAXT=3;let tries=0,locked=false;
+try{tries=+localStorage.getItem("ur_t")||0;if(location.hash==="#preview"){tries=0;localStorage.removeItem("ur_t")}}catch(e){}
+const saveT=()=>{try{localStorage.setItem("ur_t",tries)}catch(e){}};
+const left=()=>{$("#left").textContent="ATTEMPTS LEFT: "+(MAXT-tries)};
+function lockUI(q){locked=true;$("#pw").disabled=true;$("#go").disabled=true;$("#left").textContent="";$("#msg").textContent="MISSION LOCKED. THREE FAILED ATTEMPTS. THE FOLDER HAS SEALED ITSELF.";if(!q){document.body.classList.add("gx");setTimeout(()=>document.body.classList.remove("gx"),900)}}
+function gate(){if(locked)return;if(PWS.includes(norm($("#pw").value))){tries=0;saveT();$("#gate").hidden=true;$("#case").hidden=false;scrollTo(0,0)}else{tries++;saveT();$("#pw").value="";if(tries>=MAXT)lockUI();else{left();$("#msg").textContent="ACCESS DENIED. This attempt has been reported to the mods."}}}
+if(tries>=MAXT)lockUI(1);else left();
+$("#go").onclick=gate;$("#pw").onkeydown=e=>{if(e.key==="Enter")gate()};
+$("#back1").onclick=$("#back2").onclick=()=>show("s2");
+if(matchMedia("(hover:hover) and (pointer:fine)").matches){document.documentElement.classList.add("cx");const c=$("#cur");let q=0,mx=0,my=0;
+ addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY;c.style.opacity=1;c.classList.toggle("h",!!(e.target.closest&&e.target.closest("a,button,summary,[data-warn],[data-ur],.rx,.zoom,.pr,#tr,#smile img")));if(!q){q=1;requestAnimationFrame(()=>{c.style.transform=`translate(${mx-2}px,${my-2}px)`;q=0})}},{passive:true});
+ document.addEventListener("mouseleave",()=>{c.style.opacity=0})}
+</script>
+</body></html>
