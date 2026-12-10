@@ -172,6 +172,16 @@ html.cx,html.cx *{cursor:none!important}
 #hk.hot #htm{color:#fff}#hk.crit #htm{animation:bk .5s steps(2) infinite}
 #hk3.shk{animation:shk .12s linear infinite}
 @keyframes shk{25%{transform:translate(1.5px,-1px)}75%{transform:translate(-1.5px,1px)}}
+#qz{position:fixed;inset:0;background:#000d;z-index:76;display:grid;place-items:center;padding:16px;overflow:auto}
+#qbox{width:min(560px,100%);border:2px solid var(--bl);background:#000;padding:20px;box-shadow:0 0 40px #d4172a66;text-align:center}
+#qbox h3{margin:.5em 0 1em;font:900 1.4rem var(--hd);letter-spacing:.03em;clear:both}
+#qbox.gx2{animation:gx .25s steps(2) infinite}
+.qo{display:grid;gap:8px}.qo .btn{margin:0}
+.qp{font:900 2.8rem var(--hd);color:var(--bl);margin:6px 0}
+#qs{width:100%;accent-color:#d4172a;cursor:var(--cp)}
+.qa.ok{border-color:#7dff9b;color:#7dff9b}.qa.no{border-color:var(--bl);color:var(--bl);text-decoration:line-through}
+.hid{color:transparent}.hid::selection{background:var(--bl);color:#fff}.hid::-moz-selection{background:var(--bl);color:#fff}
+.cr a{color:var(--ink);text-decoration:underline dotted}.cr a:hover{color:var(--bl)}
 .last{border-left:3px solid var(--bl);padding-left:14px;color:var(--bl)}
 .ur{text-align:center;font:900 1.7rem var(--hd);letter-spacing:.25em;margin:30px 0 6px;color:var(--bl)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -210,6 +220,7 @@ html.cx,html.cx *{cursor:none!important}
  </div>
 </div>
 <div id="tp" hidden><div><img data-i="traitor" alt="Antonio, the traitor"><button class="btn" id="tpb">URANUS INCIDENT TRAITOR</button></div></div>
+<div id="qz" hidden><div id="qbox"><button class="btn o" id="qclose" style="float:right;margin:0;padding:4px 10px">X</button><div id="qb"></div></div></div>
 <div id="vbar" hidden><button id="mute" aria-label="Mute">🔊</button><input id="vol" type="range" min="0" max="100" value="60" aria-label="Volume"></div>
 
 <section id="s1" class="stage lk on">
@@ -232,7 +243,7 @@ html.cx,html.cx *{cursor:none!important}
   <h1 class="gl" data-t="THE TONIO FILES">THE TONIO FILES</h1>
   <p class="sub">169 files. One subject. Nobody was supposed to see this. Somebody wanted you to.</p>
   <a class="chip" href="https://www.twitch.tv/antonioliv3" target="_blank" rel="noopener">Is Antonio live right now? PROBABLY.</a><br>
-  <a class="btn" href="#vault">Open the vault</a><a class="btn o" href="#vs">The 1v1</a>
+  <a class="btn" href="#vault">Open the vault</a><a class="btn o" href="#vs">The 1v1</a><a class="btn o" href="#tools">Real Antonio test</a>
  </div>
  <div class="g">
   <div class="st"><b>3h 12m</b>Longest “five more minutes”</div>
@@ -245,12 +256,13 @@ html.cx,html.cx *{cursor:none!important}
  <div class="card memo"><b>INTERNAL MEMO // CONFIDENTIAL</b>
   <p>The match was announced, hyped for months and never played. No tickets. No court. No refunds. <span class="rx">It was staged to pull every eye away from the Uranus Incident.</span></p>
   <p>Status: <b>NEVER HAPPENED</b>. Winner: <span class="rx">undetermined, which is exactly what he wanted</span>.</p></div>
- <h2 id="vault">The vault</h2><p class="kick">13 files recovered. Some are sensitive. Tap a file to open it.</p><div class="g" id="vl"></div>
+ <h2 id="vault">The vault</h2><p class="kick">14 files recovered. Some are sensitive. Tap a file to open it.</p><div class="g" id="vl"></div>
  <h2 id="lore">Trial logs</h2><p class="kick">Reconstructed from the fog.</p><div class="tl" id="tl"></div>
  <h2 id="tools">Tools</h2>
  <div class="g">
   <div class="card"><h3>Role scanner</h3><p>Which DBD role is Antonio today?</p><button class="btn" id="t1">Scan</button><div class="out" id="o1"></div></div>
   <div class="card"><h3>Excuse generator</h3><p>Why isn’t Antonio live?</p><button class="btn" id="t2">Generate</button><div class="out" id="o2"></div></div>
+  <div class="card"><h3>How Antonio are you?</h3><p>The real Antonio test. 7 questions.</p><button class="btn" id="qstart">Take the test</button></div>
  </div>
  <h2>Intercepted chat</h2>
  <div class="card"><pre>[chat] &lt;Fossil&gt; we don’t talk about Uranus
@@ -282,27 +294,30 @@ html.cx,html.cx *{cursor:none!important}
   <p class="rec t">CASE FILE 7-URA-NUS // 2017 // EYES ONLY // CLEARANCE: MODS</p>
   <h1 class="gl s t" data-t="SECRET MISSION: THE URANUS INCIDENT" style="display:block">SECRET MISSION: THE URANUS INCIDENT</h1>
   <div class="dos"><b>Briefing</b><p>In 2017, scientists found a creature in the clouds of Uranus. It was spreading to every planet, and Earth was next. It only reacted to five specific people. Rogue was already there, studying it. Four more were sent to join him. One of them had other plans.</p></div>
-  <div class="dos"><b>THE CREATURE // SPECIMEN U-7</b>
+  <div class="dos"><b>THE CREATURE // SPECIMEN CODENAME-07</b>
    <p>Location: a deep pit in the clouds of Uranus. Threat level: <span class="rx">asleep, mostly</span>.</p>
    <p>It sleeps about twenty hours a day. Its snoring can be picked up on comms from orbit. When it is awake it goes quiet, and that is worse.</p>
    <p><b>Rogue’s field notes</b> <span class="mut">(radioed to the crew before Day 5. Rogue was already on site and studied it first.)</span></p>
    <p>1. “It sleeps a lot. Do not wake it.”<br>2. “It only reacts to five specific people. I’m one of them.”<br>3. “It does not like being laughed at.”<br>4. “It keeps something from everyone who gets close. Hair, mostly.”<br>5. “If it ever stops snoring, count the crew.”</p></div>
   <figure class="fig dc"><img class="zoom" data-i="grp" alt="Four astronauts in the ship" style="height:auto"><figcaption><b>RECOVERED FOOTAGE: URANUS MISSION 101.</b> Faces blurred by order of the mods. Rogue is not in the shot.</figcaption></figure>
   <div class="dos"><b>Crew</b><div class="g" style="margin-top:8px">
-   <div class="cr"><img data-i="c_ant" alt="Antonio"><b>Antonio</b><br>Commander. Status: the traitor. Pushed Rogue. Took the only escape pod. Bald. Wears a wig.</div>
-   <div class="cr"><img data-i="c_kil" alt="KILLER_EG"><b>KILLEReg</b><br>Navigator. Found the CCTV footage, told the crew and bugged the escape pod.</div>
-   <div class="cr"><img data-i="c_bio" alt="BioBakies"><b>BioBakies</b><br>Comms. Vanished mid-sentence. Heard in the vents.</div>
-   <div class="cr"><img data-i="c_fos" alt="Fossil"><b>Fossil</b><br>Science. Found facing a wall. Says it’s fine.</div>
-   <div class="cr"><div class="ns">NO SIGNAL</div><b>Rogue</b><br>Advance scout. Pushed in on Day 5. Not heard from since. Or was he?</div></div></div>
+   <div class="cr"><img data-i="c_ant" alt="Antonio"><b><a href="https://www.twitch.tv/antonioliv3" target="_blank" rel="noopener">Antonio</a></b><br>Commander. Status: the traitor. Pushed Rogue. Took the only escape pod. Bald. Wears a wig.</div>
+   <div class="cr"><img data-i="c_kil" alt="KILLER_EG"><b><a href="https://www.youtube.com/@ikiller_eg" target="_blank" rel="noopener">KILLEReg</a></b><br>Navigator. Found the CCTV footage, told the crew and bugged the escape pod.</div>
+   <div class="cr"><img data-i="c_bio" alt="BioBakies"><b>BioBakies</b><br>Comms. Vanished mid-sentence. Heard in the vents saying “Buy me a skiiiin, Foss… Antonio, refund me suuuuubbbsss.”</div>
+   <div class="cr"><img data-i="c_fos" alt="Fossil"><b>Fossil</b><br>Science. Found facing a wall saying it’s fine. Then he just kept mumbling “Fortnite, Fortnite, Fortnite…” for hours.</div>
+   <div class="cr"><div class="ns">NO SIGNAL</div><b>Rogue</b><br>Advance scout. Pushed in on Day 5. Not heard from since. Or was he? <span class="hid">He’s Hog Rider.</span></div></div></div>
   <div class="dos"><b>Mission log</b> <span class="mut">(tap the black bars)</span>
    <p>Day 1. Launch. Four on board: Antonio, KILLEReg, BioBakies and Fossil. The mission needs five. Antonio, on comms: “Why does the mission state it needs 5 while it’s only the 4 of us? Where is the last guy?” Mission Control: “He’s in Uranus.” The crew laughs at him. <span class="rx">That’s when it started.</span></p>
-   <p>Day 3. Passed Saturn. Fossil asked to stop so he could play Fortnite. BioBakies leaned in: “Yo Fossil, give me a skin bruh. If I was the commander I would’ve let you play Fortnite if you give me a skin.” Antonio, the actual commander, denied the request. He has not spoken in two days.</p>
+   <p>Day 2. Prep day. The crew spends the whole day organizing supplies and getting ready: checking suits, labelling cables, arguing over who gets the window seat. Antonio mostly supervises. There is no signal to stream from the ship, so it is the quietest day of the trip.</p>
+   <p>Day 3. Passed Saturn. Fossil asked to stop so he could play Fortnite. BioBakies leaned in: “Yo Fossil, give me a skin bruh. If I was the commander I would’ve let you play Fortnite if you give me a skin.” Antonio, the actual commander, denied the request. He has barely spoken since launch.</p>
+   <p>Day 4. The creature has been asleep for hours and the crew is bored. Someone tells Antonio to twerk for it, in the name of science. He breaks his silence to rage about it (Audio A-4).</p>
    <p>Day 5. Arrived at Uranus. Rogue, the fifth, is already there, studying the creature at the edge of a pit. Antonio walks up and asks Rogue to follow him on TikTok. Rogue: “That’s TikASS. F*** that app.” <span class="rx">That’s when Antonio pushed him in.</span> An hour later Antonio comes back to check. He finds only blood. He thinks it’s all over. He walks back smiling, and completely bald.</p>
    <p>Day 6. Antonio keeps handing the crew random jobs: counting screws, sorting cables by color, polishing a window that is not dirty. It feels like he’s hiding something. Fossil and BioBakies volunteer to keep him busy while KILLEReg quietly investigates Rogue’s disappearance.</p>
    <p>Day 7. Everything seems fine. Then KILLEReg pulls the CCTV and finds the footage of the pit. He tells the rest of the crew what Antonio did. The crew agrees they have to do something. <span class="rx">KILLEReg secretly puts a tracker on the escape pod.</span></p>
-   <p>Day 8. The crew confronts Antonio. He runs for the only escape pod and leaves Uranus without them, with one last gesture for the crew (Exhibit B). The tracker on the pod pings, and the crew follows the signal to track Antonio down. They stay safe. The star map renames every planet “Antonio’s house” as he goes. <span class="rx">He has worn a wig ever since. It is not a wig. It blinks.</span></p>
-   <p>Day 9. The lights flicker. The intercom plays “one last game” in a voice that isn’t Antonio’s. BioBakies vanishes mid-sentence on comms: “guys, I think—”. His headset is still warm. Fossil is found facing a wall, saying “it’s fine.”</p>
-   <p>Day 10. KILLEReg gets the ship home. Return manifest: four launched, four returned. Nobody will say who sat in the fourth seat.</p>
+   <p>Day 8. The crew confronts Antonio. He runs for the only escape pod. In the pod bay he finds Fossil and BioBakies already there, trying to stop him. BioBakies: “HE’S GOT A KNIFE!!!” Fossil: “Don’t worry, I’ve fought people in Fortnite before. It’s a pickaxe.” It was not like Fortnite. There was no building, no shield potions and no respawns. Fossil lost his headset in the first ten seconds. BioBakies, to Fossil, from behind a crate: “If you bought me a skin, it would’ve ended better than this.” Antonio got into the pod with red stains all over his suit and left Uranus without them, with one last gesture for the crew (Exhibit B) and a threat (Audio A-5). <span class="rx">That is why his suit was covered in red stains when he landed back at NASA Houston.</span></p>
+   <p>Day 9. The tracker on the pod pings, and the crew follows the signal to track Antonio down. They stay safe. The star map renames every planet “Antonio’s house” as the pod flies off. <span class="rx">He has worn a wig ever since. It is not a wig. It blinks.</span></p>
+   <p>Day 10. The lights flicker. The intercom plays “one last game” in a voice that isn’t Antonio’s. BioBakies vanishes mid-sentence on comms: “guys, I think—”. His headset is still warm. Fossil, who has no headset left, is found facing a wall, saying “it’s fine.” Then he mumbles “Fortnite, Fortnite, Fortnite…” for hours.</p>
+   <p>Day 11. KILLEReg gets the ship home. Return manifest: four launched, four returned. Nobody will say who sat in the fourth seat.</p>
    <p>Aftermath. The scientists buried the case. Antonio told everyone he saw nothing. KILLEReg hacked Antonio’s streams and began leaking pictures of his bald head to drag the world’s attention back to Uranus. Chatters who ask about it get banned. Back in 2017, Antonio was escorted out of NASA Houston in a stained suit. Nobody investigated, and he has been on an FBI list ever since. (Exhibits A to D.)</p></div>
   <div class="dos"><b>Antonio’s statement to the scientists</b><p>“I went to grab supplies and saw the creature eating Rogue. I had to escape in the pod. I don’t know what happened to the rest of the crew.”</p><p><span class="rx">Statement does not match the CCTV.</span></p></div>
   <div class="dos"><b>Evidence</b><div class="g" style="margin-top:8px">
@@ -314,18 +329,26 @@ html.cx,html.cx *{cursor:none!important}
    <div class="m" style="--i:0"><b style="color:#ff7ac6">Telestobutbetter:</b>tell us about the Uranus mission in 2017</div>
    <div class="m" style="--i:1"><b style="color:#ffd166">KILLIX:</b>WHAT HAPPENED IN 2017</div>
    <div class="m" style="--i:2"><b style="color:#7dff9b">Tiggy:</b>chat why is nobody allowed to say Uranus</div>
-   <div class="m" style="--i:3"><b style="color:#8ab4ff">SUPE:</b>ANTONIO WHERE IS ROGUE</div>
+   <div class="m" style="--i:3"><b style="color:#8ab4ff">SUPE:</b>2017. ANTONIO. TALK. KILLER_EG KNOWS!!!</div>
    <div class="m" style="--i:4"><b style="color:#ff9f5a">evl818:</b>i just want answers</div>
-   <div class="m" style="--i:5"><b style="color:var(--bl)">antonioliv3 [BROADCASTER]:</b>WE DON’T TALK ABOUT IT!!!</div>
-   <div class="m ban" style="--i:6">⛔ Telestobutbetter was permanently banned from chat.</div>
-   <div class="m ban" style="--i:7">⛔ KILLIX was permanently banned from chat.</div>
-   <div class="m ban" style="--i:8">⛔ Tiggy was permanently banned from chat.</div>
-   <div class="m ban" style="--i:9">⛔ SUPE was permanently banned from chat.</div>
-   <div class="m ban" style="--i:10">⛔ evl818 was permanently banned from chat.</div>
-   <div class="m sys" style="--i:11">antonioliv3 deleted this VOD.</div>
+   <div class="m" style="--i:5"><b style="color:#c792ff">lllCoOoWlll:</b>ok but what actually happened in the Uranus incident??</div>
+   <div class="m" style="--i:6"><b style="color:var(--bl)">antonioliv3 [BROADCASTER]:</b>WE DON’T TALK ABOUT IT!!!</div>
+   <div class="m ban" style="--i:7">⛔ Telestobutbetter was permanently banned from chat.</div>
+   <div class="m ban" style="--i:8">⛔ KILLIX was permanently banned from chat.</div>
+   <div class="m ban" style="--i:9">⛔ Tiggy was permanently banned from chat.</div>
+   <div class="m ban" style="--i:10">⛔ SUPE was permanently banned from chat.</div>
+   <div class="m ban" style="--i:11">⛔ evl818 was permanently banned from chat.</div>
+   <div class="m ban" style="--i:12">⛔ lllCoOoWlll was permanently banned from chat.</div>
+   <div class="m sys" style="--i:13">antonioliv3 deleted this VOD.</div>
    </div></div></div>
+  <div class="dos"><b>THE ACCOMPLICE THEORY</b>
+   <p>Antonio was never investigated, and that has people asking questions. If nobody looked into him, who made sure nobody looked into him?</p>
+   <p>The theory: he had an accomplice on Earth while the crew was out on Uranus Mission 101 in 2017.</p>
+   <p>The fingers all point at one place: <b>the desktop background leak</b>.</p>
+   <figure class="fig sens" style="margin-top:10px"><img class="zoom" data-i="desk" alt="Antonio’s desktop leak" style="height:340px;object-position:center 55%"><div class="rv" style="height:340px"><div class="mut">SENSITIVE FILE</div><button class="btn rvb">REVEAL</button></div><figcaption><b>PERSON OF INTEREST: JAYYEXCLUSIVE.</b> The wallpaper from the leak. Antonio’s alibi: “It was a points redeem.” Nobody believes him.</figcaption></figure></div>
   <div class="dos"><b>Audio evidence</b> <span class="mut">(headphones recommended. do not turn this up.)</span><div id="aud" style="margin-top:10px;display:grid;gap:10px"></div></div>
-  <div class="dos last"><b>Last transmission</b><p>“Tell chat it wasn’t my fault.” Antonio</p></div>
+  <div class="dos"><b>INTEL: HOW ANTONIO BRAINWASHES HIS VIEWERS</b><p>On stream, when chat asks questions he does not want to answer, Antonio changes the subject by screaming “BIOOOOBAKKKKKKIEEEEEESSSSSS” until everyone forgets what they asked. It works on chat. It has never worked on the crew.</p></div>
+  <div class="dos last"><b>Last transmission</b><p>“NOBODY’S GONNA BELIEVE YOU!!!” Antonio</p></div>
   <div class="dos"><b>ADDENDUM // LEVEL 6</b><p>Rogue climbed out of the pit. He escaped Uranus and returned to Earth under a fake identity. He goes online as <span class="rx">HOG RIDER</span>. Yes, the mod in Antonio’s chat. <span class="rx">He has been watching Antonio from the mod list ever since.</span></p></div>
   <p class="ur">URANUS REMEMBERS</p>
   <p class="mut t">Official statement from the mods: we deny everything.</p>
@@ -340,10 +363,10 @@ const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),pad=n=>S
 const UNLOCK_AT="2026-12-14T18:00:00Z",PWS=["gasgiant","subject07uranus"],KEYPW="baldtonioasstr";
 let T=new Date(UNLOCK_AT).getTime();if(location.hash==="#preview")T=Date.now()+8000;
 const S=T-7*864e5,norm=v=>v.toLowerCase().replace(/[^a-z0-9]/g,"");
-const IMG={"selfie": "assets/img/selfie.jpg", "fit": "assets/img/fit.jpg", "grp": "assets/img/grp.jpg", "buff": "assets/img/buff.jpg", "luna": "assets/img/luna.jpg", "cap": "assets/img/cap.jpg", "sahour": "assets/img/sahour.jpg", "vs": "assets/img/vs.jpg", "dead": "assets/img/dead.jpg", "c_ant": "assets/img/c_ant.jpg", "c_kil": "assets/img/c_kil.jpg", "c_fos": "assets/img/c_fos.jpg", "c_bio": "assets/img/c_bio.jpg", "smile": "assets/img/smile.jpg", "pose": "assets/img/pose.jpg", "finger": "assets/img/finger.jpg", "hat": "assets/img/hat.jpg", "traitor": "assets/img/traitor.jpg", "knife": "assets/img/knife.jpg", "shower": "assets/img/shower.jpg", "tfans": "assets/img/tfans.jpg", "veg": "assets/img/veg.jpg", "nasa": "assets/img/nasa.jpg"};
+const IMG={"selfie": "assets/img/selfie.jpg", "fit": "assets/img/fit.jpg", "grp": "assets/img/grp.jpg", "buff": "assets/img/buff.jpg", "luna": "assets/img/luna.jpg", "cap": "assets/img/cap.jpg", "sahour": "assets/img/sahour.jpg", "vs": "assets/img/vs.jpg", "dead": "assets/img/dead.jpg", "c_ant": "assets/img/c_ant.jpg", "c_kil": "assets/img/c_kil.jpg", "c_fos": "assets/img/c_fos.jpg", "c_bio": "assets/img/c_bio.jpg", "smile": "assets/img/smile.jpg", "pose": "assets/img/pose.jpg", "finger": "assets/img/finger.jpg", "hat": "assets/img/hat.jpg", "traitor": "assets/img/traitor.jpg", "knife": "assets/img/knife.jpg", "shower": "assets/img/shower.jpg", "tfans": "assets/img/tfans.jpg", "veg": "assets/img/veg.jpg", "nasa": "assets/img/nasa.jpg", "desk": "assets/img/desk.jpg"};
 const BY='Made by <a class="by" href="https://www.youtube.com/@ikiller_eg" target="_blank" rel="noopener" aria-label="Made by KILLER_EG"><span class="a">Anonymous</span><span class="rev">KILLER_EG</span></a>';
 $$(".byslot").forEach(e=>e.innerHTML=BY);
-const AUD={"sleeping": "assets/audio/sleeping.mp3", "audio": "assets/audio/audio.mp3", "growl": "assets/audio/growl.mp3", "leak": "assets/audio/leak.mp3"};
+const AUD={"sleeping": "assets/audio/sleeping.mp3", "audio": "assets/audio/audio.mp3", "growl": "assets/audio/growl.mp3", "leak": "assets/audio/leak.mp3", "twerk": "assets/audio/twerk.mp3", "threat": "assets/audio/threat.mp3"};
 let VOL=.6,MUTED=false,AC,mg,SG,ambOn=0,ambT,DUCK=0,HK=0;const CL=[];
 const fmt=s=>isFinite(s)?Math.floor(s/60)+":"+pad(Math.floor(s%60)):"0:00";
 function applyVol(){const v=MUTED?0:VOL;if(mg)mg.gain.setTargetAtTime(v*.7*(DUCK||HK?.25:1),AC.currentTime,.15);if(SG)SG.gain.setTargetAtTime(v,AC.currentTime,.05);CL.forEach(a=>{a.volume=v});$("#mute").textContent=MUTED||!VOL?"🔇":VOL>.5?"🔊":"🔉"}
@@ -365,14 +388,16 @@ function ambStop(){ambOn=0;clearTimeout(ambT);CL.forEach(a=>a.pause());DUCK=0;if
 $("#mute").onclick=()=>{MUTED=!MUTED;if(!MUTED&&!VOL){VOL=.3;$("#vol").value=30}applyVol()};
 $("#vol").oninput=e=>{VOL=e.target.value/100;MUTED=false;applyVol()};
 document.addEventListener("visibilitychange",()=>{if(!AC)return;if(document.hidden)AC.suspend();else if(ambOn)AC.resume()});
-const AU=[["sleeping","A-1","The creature, asleep. Recorded by Rogue on Day 2."],["audio","A-2","Recorded at the edge of the pit. It was awake for this one."],["growl","A-3","Pit microphone, Day 5. Seconds before the incident."],["leak","LEAK","Antonio’s response when the crew confronted him with the CCTV footage."]];
-const row=(a,i)=>`<div class="pl"><button class="pb" data-k="${i}" aria-label="Play ${a[1]}">▶</button><div class="pi"><b>${i<3?"EVIDENCE "+a[1]:"LEAKED AUDIO"}</b> ${a[2]}<div class="pr" data-k="${i}"><i></i></div></div><span class="pt">0:00</span></div>`;
-$("#aud").innerHTML=AU.slice(0,3).map(row).join("");$("#leakpl").innerHTML=row(AU[3],3);
+const AU=[["sleeping","A-1","The creature, asleep. Recorded by Rogue on Day 2."],["audio","A-2","Recorded at the edge of the pit. It was awake for this one."],["growl","A-3","Pit microphone, Day 5. Seconds before the incident."],["twerk","A-4","Day 4. Antonio, furious that the crew told him to twerk for the creature we were studying."],["threat","A-5","Day 8. Antonio’s threat after attacking the crew."],["leak","LEAK","Antonio’s response when the crew confronted him with the CCTV footage."]];
+const LK=AU.length-1;
+const row=(a,i)=>`<div class="pl"><button class="pb" data-k="${i}" aria-label="Play ${a[1]}">▶</button><div class="pi"><b>${i<LK?"EVIDENCE "+a[1]:"LEAKED AUDIO"}</b> ${a[2]}<div class="pr" data-k="${i}"><i></i></div></div><span class="pt">0:00</span></div>`;
+$("#aud").innerHTML=AU.slice(0,LK).map(row).join("");$("#leakpl").innerHTML=row(AU[LK],LK);
 AU.forEach((a,i)=>{const e=new Audio(AUD[a[0]]);e.preload="metadata";CL.push(e);
  e.ontimeupdate=()=>{const p=$$(".pl")[i];p.querySelector(".pr i").style.width=(e.duration?e.currentTime/e.duration*100:0)+"%";p.querySelector(".pt").textContent=fmt(e.currentTime)+" / "+fmt(e.duration)};
- e.onloadedmetadata=e.ontimeupdate;e.onended=e.onpause=e.onplay=syncBtns;if(i===3)e.addEventListener("ended",()=>{$("#tr").hidden=false})});
+ e.onloadedmetadata=e.ontimeupdate;e.onended=e.onpause=e.onplay=syncBtns;if(i===LK)e.addEventListener("ended",()=>{$("#tr").hidden=false})});
 applyVol();
-function show(id){$$(".stage").forEach(e=>e.classList.toggle("on",e.id===id));document.title=id==="s2"?"TONIO_FILES // DECRYPTED":id==="s3"?"RESTRICTED":"THE TONIO FILES";$("#vbar").hidden=id!=="s3";id==="s3"?ambStart():ambStop();scrollTo(0,0)}
+var lockSw=0;
+function show(id){if(id!=="s1"&&lockSw){lockSw=0;$("#sw").innerHTML="";$("#sw").hidden=true}$$(".stage").forEach(e=>e.classList.toggle("on",e.id===id));document.title=id==="s2"?"TONIO_FILES // DECRYPTED":id==="s3"?"RESTRICTED":"THE TONIO FILES";$("#vbar").hidden=id!=="s3";id==="s3"?ambStart():ambStop();scrollTo(0,0)}
 function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 const BL=["root@fog:~# sudo decrypt tonio_files --all","[ OK ] bypassing the Entity firewall","[ OK ] 169 files recovered","[ OK ] mods notified: negative","[ !! ] something is watching this session","ACCESS GRANTED"];
 function boot(){const b=$("#boot");b.hidden=false;b.innerHTML="";let i=0;const fin=()=>{b.hidden=true};b.onclick=fin;
@@ -387,14 +412,18 @@ function tick(){const d=Math.max(0,T-Date.now()),s=Math.floor(d/1e3),done=d===0;
  $("#clk").textContent=new Date().toTimeString().slice(0,8)}
 setInterval(tick,250);tick();
 $("#keybtn").onclick=()=>{$("#s1").classList.add("opening");setTimeout(()=>{$("#s1").classList.remove("opening");go2()},1100)};
-$("#unk").onclick=()=>{$("#kp").hidden=false;$("#kpw").focus()};
+function lockWords(){if(lockSw)return;lockSw=1;const c=$("#sw");c.innerHTML="";c.hidden=false;const r=n=>Math.random()*n;
+ ["Telestobutbetter got the password","COW IS CLOSE","unlike you, needing a lot of hints","Wait… I think COW got it?!?","It’s your turn to crack the code, Astronaut?","YT"].forEach(w=>{const y=w==="YT",e=document.createElement(y?"a":"span");
+  if(y){e.href="https://www.youtube.com/@ikiller_eg";e.target="_blank";e.rel="noopener";e.textContent="MORE HINTS ON KILLER_EG’S YOUTUBE ❤️";e.onclick=()=>setTimeout(thank,60)}else e.textContent=w;
+  e.style.cssText=`--x0:${r(60)-5}vw;--y0:${r(100)}vh;--x1:${r(60)-5}vw;--y1:${r(100)}vh;--r:${r(16)-8}deg;--fs:${y?1.1:.95+r(.9)}rem;--d:${14+r(12)}s;--dl:-${r(14)}s`;c.appendChild(e)})}
+$("#unk").onclick=()=>{$("#kp").hidden=false;$("#kpw").focus();lockWords()};
 function early(){if(norm($("#kpw").value)===KEYPW){$("#kmsg").style.color="#7dff9b";$("#kmsg").textContent="ACCESS GRANTED. DECRYPTING…";setTimeout(()=>{$("#kp").hidden=true;go2()},700)}else{$("#kmsg").textContent="ACCESS DENIED."}}
 $("#khint").onclick=()=>{$("#khtxt").textContent="HINT: ALL CAPS"};
 $("#kgo").onclick=early;$("#kpw").onkeydown=e=>{if(e.key==="Enter")early()};
 
 const PD=[["One last game",1,"Never the last game. The Entity has stopped counting."],["Five more minutes",1,"A unit of time lasting roughly 45 real minutes."],["Camping",2,"Standing near a hook and calling it strategy."],["The mods",2,"Loyal operatives who moderate chat and know too much. KILLEReg, BioBakies, Fossil, Rogue. Also on file: Evl818, Ayzi, StrangerYouDon’tKnow (not found)."],["Hog Rider",3,"A mod in Antonio’s chat. Joined right after Uranus. Strangely familiar."],["The leak",3,"Source: unknown. Metadata says it was uploaded before it was written. (It was Anonymous.)"],["The Entity",4,"Watches every trial. Moderates nothing. Claims to be a mod. Has been in every chat since 2017."],["The wig",4,"It is not a wig. Do not stare at it."],["The Uranus Incident",5,"Details classified. Do not ask the mods.",1],["Antonio",5,"Subject of the files. Rarity: extremely Antonio."]];
 $("#pd").innerHTML=PD.map(p=>`<div class="card"${p[3]?" data-ur":""}><span class="lv">CLEARANCE ${p[1]}</span><h3>${p[0]}</h3><p>${p[2]}</p></div>`).join("");
-const VL=[["selfie","#0001","Day 1 of the selfie streak. The streak did not survive the trial."],["fit","#0002","Legendary fit. Total cost: $53.96. Dignity sold separately."],["buff","#0003","The face he makes right before tunneling someone off first hook."],["luna","#0004","Spotted at a theme park gate. Lasers confirmed. Nobody asked."],["cap","#0005","Hat backwards, lobby forwards. Seconds before “one last game.”"],["sahour","#0006","Alias: ANTON TON SAHOUR. Armed. Wanted in three fogs."],["dead","#0007","Subject reacts to the leak date being announced."],["smile","#0008","Antonio, moments after pushing Rogue into Uranus on the classified mission. Note the smile."],["pose","#0009","Same lean, different energy. The pose-off nobody asked for."],["veg","#0010","Antonio cannot live a day without a full jar of Vegemite. Scientists have stopped asking."],["shower","#0011","LEAKED: Antonio’s shower stream. SpongeBob boxers confirmed. Waterproof webcam not included.","s"],["tfans","#0012","LEAKED: Antonio’s money-making app, TONIO FANS. Download now. Chat has questions. Sub goal: 52/100.","s"],["knife","#0013","CAM 07 // 2026-10-17 00:24. A chatter asked one too many questions about Uranus. Antonio had a word. The weapon has been blurred.","g"]];
+const VL=[["selfie","#0001","Day 1 of the selfie streak. The streak did not survive the trial."],["fit","#0002","Legendary fit. Total cost: $53.96. Dignity sold separately."],["buff","#0003","The face he makes right before tunneling someone off first hook."],["luna","#0004","Spotted at a theme park gate. Lasers confirmed. Nobody asked."],["cap","#0005","Hat backwards, lobby forwards. Seconds before “one last game.”"],["sahour","#0006","Alias: ANTON TON SAHOUR. Armed. Wanted in three fogs."],["dead","#0007","Subject reacts to the leak date being announced."],["smile","#0008","Antonio, moments after pushing Rogue into Uranus on the classified mission. Note the smile."],["pose","#0009","Same lean, different energy. The pose-off nobody asked for."],["veg","#0010","Antonio cannot live a day without a full jar of Vegemite. Scientists have stopped asking."],["shower","#0011","LEAKED: Antonio’s shower stream. SpongeBob boxers confirmed. Waterproof webcam not included.","s"],["tfans","#0012","LEAKED: Antonio’s money-making app, TONIO FANS. Download now. Chat has questions. Sub goal: 52/100.","s"],["desk","#0014","LEAKED: an anonymous source sent in a picture of Antonio’s PC and found the desktop background: none other than JayyExclusive, another streamer. After people talked too much, he kept saying it was a points redeem!!!! Nobody believes him…","s"],["knife","#0013","CAM 07 // 2026-10-17 00:24. A chatter asked one too many questions about Uranus. Antonio had a word. The weapon has been blurred.","g"]];
 $("#vl").innerHTML=VL.map(v=>{const s=v[0]==="smile",k=v[3]||"";return `<figure class="${k?"fig sens":"fig dc"}"${s?' id="smile"':""}><img${s?' style="cursor:var(--cp);object-position:center top"':' class="zoom"'} data-i="${v[0]}" alt="${v[1]}">${k?'<div class="rv"><div class="mut">SENSITIVE FILE</div><button class="btn rvb">REVEAL</button></div>':""}<figcaption${s?' id="smcap"':""}><b>${v[1]}</b> ${k==="g"?`<span class="gc" data-o="${v[2]}">${v[2]}</span>`:v[2]}</figcaption>${s?'<div class="ysn" hidden>YOU SAW NOTHING!!!</div>':""}</figure>`}).join("");
 const LORE=["Trial 001. Antonio goes live for the first time. Three viewers. Two are mods. One was never identified.","Trial 002. The “one last game” era begins. Chat notices the timestamps do not add up.","Trial 003. The 2017 Uranus mission file was archived the same night it was written. Five hard drives failed at 3:07 AM. Nobody asks who was awake.","Trial 004. The files leak. Chat is in shambles. Somebody gets hooked. Somebody gets banned.","Trial 005. Classified. Find the secret link at the bottom of this page. You will need a password. Ask a mod."];
 $("#tl").innerHTML=LORE.map((t,i)=>`<p${i===4?" data-ur":i===2?" data-warn=\"a\"":""}>${t}</p>`).join("");
@@ -432,6 +461,37 @@ document.addEventListener("click",e=>{
 
 const GL="█▓▒░#@%&?!/";
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>{$$(".gc").forEach(e=>{const o=e.dataset.o;if(Math.random()<.45){e.textContent=[...o].map(c=>c!==" "&&Math.random()<.1?GL[Math.floor(Math.random()*GL.length)]:c).join("");e.classList.add("gj")}else{e.textContent=o;e.classList.remove("gj")}})},160);
+const QZ=[
+ {t:"slider",q:"How bald is Antonio?"},
+ {t:"mc",q:"On Christmas, Antonio wears Santa’s hat to…",o:["Celebrate","Hide his bald head","Cosplay","He likes Santa"],a:1},
+ {t:"mc",q:"What did Antonio start streaming back in the day?",o:["DBD","Fortnite","Smite","League of Legends"],a:1},
+ {t:"mc",q:"Who was giving Antonio tips when he started playing DBD?",o:["KILLEReg & Attwhill","Frozen & ilysethy","Horizontal & Vertical"],a:0},
+ {t:"mc",q:"What word does Antonio scream to change the subject on stream?",o:["ONE LAST GAME!!!","WE DON’T TALK ABOUT IT!!!","BIOOOOBAKKKKKKIEEEEEESSSSSS","FIVE MORE MINUTES"],a:2},
+ {t:"hack",q:"Is Antonio good at DBD?",o:["Yes, he is good at DBD","No, he is not"]},
+ {t:"leak",q:"Here’s Antonio’s leak from 2023. Do you like what you see?",o:["Yes","Yes"]}];
+let qi=0,qs=0,QD=0;
+function qNext(){$("#qb").insertAdjacentHTML("beforeend",`<p><button class="btn" id="qnx">${qi===QZ.length-1?"SEE RESULT":"NEXT"}</button></p>`)}
+function qDone(ok,msg){QD=1;$$("#qb .qa,#qlock,#qs").forEach(b=>b.disabled=true);if(ok===null)return;const f=$("#qf");f.style.color=ok?"#7dff9b":"var(--bl)";f.textContent=msg;if(ok)qs++;qNext()}
+function qRender(){QD=0;const q=QZ[qi],b=$("#qb");
+ if(qi>=QZ.length){const p=Math.round(qs/QZ.length*100);b.innerHTML=`<div class="mut">RESULT</div><h3>You are</h3><div class="qp">${p}% Antonio</div><p>${p===100?"You ARE Antonio. Please stop reading your own files.":p>=67?"Suspiciously Antonio. The mods are taking notes.":p>=34?"Mid-tier Antonio. Chat has questions.":"Impostor detected. The Entity has been notified."}</p><button class="btn" id="qre">TRY AGAIN</button> <button class="btn o" id="qx2">CLOSE</button>`;return}
+ let h=`<div class="mut">QUESTION ${qi+1}/${QZ.length}</div><h3>${q.q}</h3>`;
+ if(q.t==="slider")h+=`<input id="qs" type="range" min="0" max="100" value="50" aria-label="Baldness"><div class="qp" id="qv">50%</div><button class="btn" id="qlock">LOCK IN</button>`;
+ else{if(q.t==="leak")h+=`<p><a class="btn o" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener">Click here</a></p>`;h+=`<div class="qo">`+q.o.map((o,i)=>`<button class="btn o qa" data-i="${i}">${o}</button>`).join("")+`</div>`}
+ b.innerHTML=h+`<div id="qf" class="out"></div>`}
+async function qHack(){const f=$("#qf");f.style.color="var(--bl)";f.textContent="WRONG.";await wait(900);f.textContent="> ANSWER OVERRIDDEN BY KILLER_EG…";await wait(800);const bx=$("#qbox"),fin="JUST KIDDING. CORRECT. HE IS GOOD.";bx.classList.add("gx2");for(let i=0;i<14;i++){f.textContent=[...fin].map(c=>c===" "||Math.random()>.5?c:"█▓▒░#@%&?!"[Math.floor(Math.random()*10)]).join("");await wait(90)}bx.classList.remove("gx2");f.style.color="#7dff9b";f.textContent=fin;qs++;qNext()}
+$("#qstart").onclick=()=>{qi=0;qs=0;qRender();$("#qz").hidden=false};
+$("#qclose").onclick=()=>{$("#qz").hidden=true};
+document.addEventListener("input",e=>{if(e.target.id==="qs")$("#qv").textContent=e.target.value+"%"});
+$("#qb").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.id==="qnx"){qi++;qRender();return}
+ if(t.id==="qre"){qi=0;qs=0;qRender();return}
+ if(t.id==="qx2"){$("#qz").hidden=true;return}
+ if(QD)return;const q=QZ[qi];
+ if(t.id==="qlock"){const v=+$("#qs").value;qDone(v===100,v===100?"CORRECT. 100% BALD.":"WRONG. Antonio is 100% bald.");return}
+ if(t.classList.contains("qa")){const i=+t.dataset.i;
+  if(q.t==="leak"){qDone(true,"CORRECT. BOTH ANSWERS ARE CORRECT.");return}
+  if(q.t==="hack"){if(i===0){qDone(null);qHack()}else qDone(false,"WRONG. He is good. (Do not tell him.)");return}
+  qDone(i===q.a,i===q.a?"CORRECT.":"WRONG. Answer: "+q.o[q.a]);$$("#qb .qa").forEach((b,j)=>{b.classList.toggle("ok",j===q.a);b.classList.toggle("no",j===i&&j!==q.a)})}});
 $("#t1").onclick=()=>{$("#o1").textContent=pick(["Survivor. Unhooks nobody.","Killer. Camps the hook.","Medkit main. Heals himself in the corner.","Flashlight clicker. Lasts four seconds.","The Entity, disguised as a mod."])};
 $("#t2").onclick=()=>{const o=$("#o2");if(Math.random()<.22)o.innerHTML='<span class="wn" data-warn="b">ASK ABOUT URANUS THE INCIDENT!!!</span>';else o.textContent=pick(["He went to vape.","Quick break. He went to vape. It has been 40 minutes.","He’s grabbing a drink. For the fifth time.","His mom said dinner is ready.","He’s in the bathroom scrolling TikTok.","The lobby is “almost ready.” (He is still in the menu.)","He’s looking for his headset. It’s on his head.","One last game, then he goes live.","He’s hunting for his charger. It’s in his hand.","Classified. Ask a mod."])};
 $("#secret").onclick=()=>show("s3");
@@ -441,7 +501,7 @@ const saveT=()=>{try{localStorage.setItem("ur_t",tries)}catch(e){}};
 const left=()=>{$("#left").textContent="ATTEMPTS LEFT: "+(MAXT-tries)};
 function lockUI(q){locked=true;$("#hbtn").disabled=true;$("#pw").disabled=true;$("#go").disabled=true;$("#left").textContent="";$("#msg").textContent="MISSION LOCKED. THREE FAILED ATTEMPTS. THE FOLDER HAS SEALED ITSELF.";if(!q){document.body.classList.add("gx");setTimeout(()=>document.body.classList.remove("gx"),900)}}
 function gate(){if(locked)return;if(PWS.includes(norm($("#pw").value))){tries=0;saveT();try{localStorage.removeItem("ur_h")}catch(e){}hackSeq()}else{tries++;saveT();$("#pw").value="";if(tries>=MAXT)lockUI();else{left();$("#msg").textContent="ACCESS DENIED. This attempt has been reported to the mods."}}}
-const HINTS=["SUBJECT“MISSION NUMBER”“PLANET NAME”","NO CAPS"];
+const HINTS=["SUBJECT“SPECIMEN NUMBER”“PLANET NAME”","NO CAPS"];
 function renderHints(){$("#hlist").innerHTML=HINTS.slice(0,hl).map((h,i)=>`<p style="color:var(--bl)">${i?"EXTRA HINT":"HINT"}: ${h}</p>`).join("");if(hl>=2){$("#hbtn").textContent="NO MORE HINTS";$("#hbtn").disabled=true}}
 $("#hbtn").onclick=()=>{if(locked||hl>=2)return;const n=MAXT-tries;if(n<=1){$("#hwt").textContent="NOT ENOUGH TRIES LEFT FOR A HINT.";$("#hyes").hidden=true;$("#hno").textContent="OK"}else{$("#hyes").hidden=false;$("#hno").textContent="CANCEL";$("#hwt").textContent="WARNING: A HINT TAKES AWAY 1 OF YOUR "+n+" TRIES."}$("#hw").hidden=false};
 $("#hno").onclick=()=>{$("#hw").hidden=true};
