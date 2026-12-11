@@ -201,6 +201,27 @@ html.frozen #cur{display:none}html.frozen,html.frozen *{cursor:none!important}
 .dots i{display:inline-block;width:4px;height:4px;margin:0 1px;border-radius:50%;background:var(--mut);animation:kd 1s infinite}
 .dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
 @keyframes kd{50%{opacity:.2}}
+#s1>*{position:relative;z-index:1}
+#fx1,#fx2{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#s1>.hud{position:fixed;z-index:2;font-size:.7rem;color:var(--mut);letter-spacing:.12em}
+.hud.tl{left:14px;top:calc(12px + env(safe-area-inset-top,0px))}.hud.bl{left:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.fog{position:absolute;width:140vmax;height:140vmax;left:-20vmax;border-radius:50%;filter:blur(60px)}
+.f1{top:-75vmax;background:radial-gradient(circle,rgba(170,20,30,.38),transparent 62%);animation:fg1 28s ease-in-out infinite alternate}
+.f2{bottom:-85vmax;background:radial-gradient(circle,rgba(70,10,100,.35),transparent 62%);animation:fg2 34s ease-in-out infinite alternate}
+@keyframes fg1{to{transform:translate(12vmax,8vmax)}}@keyframes fg2{to{transform:translate(-14vmax,-6vmax)}}
+#dust i{position:absolute;bottom:-10px;border-radius:50%;background:#d33;opacity:0;animation:up linear infinite}
+@keyframes up{0%{transform:translateY(0);opacity:0}10%{opacity:.65}90%{opacity:.35}100%{transform:translateY(-110vh) translateX(var(--dx,20px));opacity:0}}
+.roll{position:absolute;left:0;right:0;height:130px;background:linear-gradient(transparent,rgba(255,60,60,.06),transparent);animation:roll 7s linear infinite}
+@keyframes roll{from{top:-150px}to{top:100%}}
+#lkfl{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .08s}
+#s1 .gl.gb{transform:translateX(4px) skewX(8deg);filter:hue-rotate(40deg) contrast(1.4)}
+#hrn .rc{opacity:.11}
+.scan{position:absolute;left:0;right:0;height:2px;background:rgba(255,40,60,.35);box-shadow:0 0 14px #f22;animation:sc 9s linear infinite}
+@keyframes sc{from{top:-4px}to{top:100%}}
+#s2 .w{position:relative;z-index:1;padding-right:18px}
+.tb{padding-right:190px}
+#ticker{position:fixed;left:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));margin:0;font:.65rem/1.4 var(--mono);color:#8a2a32;pointer-events:none;z-index:2;max-width:55vw;white-space:pre-wrap;opacity:.85}
+@media (max-width:700px){#ticker{display:none}.tb{padding-right:0;margin-top:48px}}
 .last{border-left:3px solid var(--bl);padding-left:14px;color:var(--bl)}
 .ur{text-align:center;font:900 1.7rem var(--hd);letter-spacing:.25em;margin:30px 0 6px;color:var(--bl)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -254,6 +275,8 @@ html.frozen #cur{display:none}html.frozen,html.frozen *{cursor:none!important}
 <div id="vbar" hidden><button id="mute" aria-label="Mute">🔊</button><input id="vol" type="range" min="0" max="100" value="60" aria-label="Volume"></div>
 
 <section id="s1" class="stage lk on">
+ <div id="fx1" aria-hidden="true"><i class="fog f1"></i><i class="fog f2"></i><div id="dust"></div><div class="roll"></div><div id="lkfl"></div></div>
+ <div class="hud tl">● REC &nbsp;CAM 00 // NO SIGNAL</div><div class="hud bl" id="hudt">00:00:00</div>
  <p class="rec">TOP SECRET // LEAKED // DO NOT DISTRIBUTE</p>
  <h1 class="gl" data-t="THE TONIO FILES">THE TONIO FILES</h1>
  <span id="lockic" class="ic">🔒</span>
@@ -262,12 +285,14 @@ html.frozen #cur{display:none}html.frozen,html.frozen *{cursor:none!important}
  <div class="mut">DAYS : HRS : MIN : SEC</div>
  <div class="bar"><i id="bar"></i></div>
  <p id="st"></p>
+ <p id="sndhint" class="mut" style="font-size:.7rem">🔊 click anywhere to turn the sound on</p>
  <p class="mut">169 files intercepted. Source: <span id="unk">unknown</span>.</p>
  <div class="gate" id="kp" hidden><input id="kpw" type="password" autocomplete="off" aria-label="Password"> <button class="btn" id="kgo">Unlock</button><div class="err" id="kmsg"></div><button class="btn o" id="khint">HINT</button><p class="mut" id="khtxt"></p></div>
  <div class="byslot"></div>
 </section>
 
-<section id="s2" class="stage"><div class="w">
+<section id="s2" class="stage"><div id="fx2" aria-hidden="true"><div id="hrn"></div><i class="scan"></i></div><pre id="ticker" aria-hidden="true"></pre>
+<div class="w">
  <div class="tb"><span><span class="rec">● REC</span> TONIO_FILES // SESSION 0x7F3A</span><span id="clk"></span><span>169/169 FILES DECRYPTED</span></div>
  <div class="hero">
   <h1 class="gl" data-t="THE TONIO FILES">THE TONIO FILES</h1>
@@ -375,27 +400,53 @@ const IMG={"selfie": "assets/img/selfie.jpg", "fit": "assets/img/fit.jpg", "buff
 const BY='Made by <a class="by" href="https://www.youtube.com/@ikiller_eg" target="_blank" rel="noopener" aria-label="Made by KILLER_EG"><span class="a">Anonymous</span><span class="rev">KILLER_EG</span></a>';
 $$(".byslot").forEach(e=>e.innerHTML=BY);
 const AUD={};
-let VOL=.6,MUTED=false,AC,mg,SG,ambOn=0,ambT,DUCK=0,HK=0;const CL=[];
+let VOL=.6,MUTED=false,AC,mg,SG,gL,gH,ambT,DUCK=0,HK=0,scene="",SECB=0,LKB=0,HUB=0,gest=0;const CL=[];
 const fmt=s=>isFinite(s)?Math.floor(s/60)+":"+pad(Math.floor(s%60)):"0:00";
-function applyVol(){const v=MUTED?0:VOL;if(mg)mg.gain.setTargetAtTime(v*.7*(DUCK||HK?.25:1),AC.currentTime,.15);if(SG)SG.gain.setTargetAtTime(v,AC.currentTime,.05);CL.forEach(a=>{a.volume=v});$("#mute").textContent=MUTED||!VOL?"🔇":VOL>.5?"🔊":"🔉"}
+function applyVol(){const v=MUTED?0:VOL,d=(DUCK||HK)?.25:1;if(AC){const t=AC.currentTime;if(mg)mg.gain.setTargetAtTime(scene==="s3"?v*.7*d:0,t,.35);if(gL)gL.gain.setTargetAtTime(scene==="s1"?v*.6*d:0,t,.35);if(gH)gH.gain.setTargetAtTime(scene==="s2"?v*.55*d:0,t,.35);if(SG)SG.gain.setTargetAtTime(v,t,.05)}CL.forEach(a=>{a.volume=v});$("#mute").textContent=MUTED||!VOL?"🔇":VOL>.5?"🔊":"🔉"}
 function syncBtns(){$$(".pb").forEach((b,i)=>{b.textContent=CL[i]&&!CL[i].paused&&!CL[i].ended?"⏸":"▶"});DUCK=CL.some(a=>!a.paused&&!a.ended)?1:0;applyVol()}
-function blip(){if(!ambOn||!AC)return;const t=AC.currentTime,r=Math.random();
- if(r<.4){[0,.35].forEach(d=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(70,t+d);o.frequency.exponentialRampToValueAtTime(35,t+d+.3);g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.5,t+d+.03);g.gain.exponentialRampToValueAtTime(.0001,t+d+.5);o.connect(g);g.connect(mg);o.start(t+d);o.stop(t+d+.6)})}
- else if(r<.75){const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=900+Math.random()*900;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.1,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+3);o.connect(g);g.connect(mg);o.start(t);o.stop(t+3.2)}
- else{const o=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain();o.type="sawtooth";o.frequency.setValueAtTime(110,t);o.frequency.linearRampToValueAtTime(70,t+4);f.type="bandpass";f.frequency.value=400;f.Q.value=8;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.22,t+2);g.gain.linearRampToValueAtTime(.0001,t+4.5);o.connect(f);f.connect(g);g.connect(mg);o.start(t);o.stop(t+4.6)}
- ambT=setTimeout(blip,4000+Math.random()*6000)}
-function ambStart(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();mg=AC.createGain();mg.gain.value=0;mg.connect(AC.destination);SG=AC.createGain();SG.connect(AC.destination);
+function ensureAC(){if(AC)return true;try{AC=new(window.AudioContext||window.webkitAudioContext)();SG=AC.createGain();SG.connect(AC.destination);[mg,gL,gH]=[0,0,0].map(()=>{const g=AC.createGain();g.gain.value=0;g.connect(AC.destination);return g});return true}catch(e){return false}}
+function tn(out,f0,f1,d,ty,v,t0){if(!AC||!out)return;const t=AC.currentTime+(t0||0),o=AC.createOscillator(),g=AC.createGain();o.type=ty||"sine";o.frequency.setValueAtTime(f0,t);if(f1&&f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.03)}
+function ns(out,d,v,f,t0){if(!AC||!out)return;const t=AC.currentTime+(t0||0),n=AC.createBufferSource(),b=AC.createBuffer(1,Math.max(1,Math.floor(AC.sampleRate*d)),AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;n.buffer=b;const fl=AC.createBiquadFilter(),g=AC.createGain();fl.type="bandpass";fl.frequency.value=f||1500;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);n.connect(fl);fl.connect(g);g.connect(out);n.start(t)}
+function bed(out,f,Q,v,lfo,dep){const n=AC.createBufferSource(),b=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;n.buffer=b;n.loop=true;const fl=AC.createBiquadFilter(),g=AC.createGain();fl.type="bandpass";fl.frequency.value=f;fl.Q.value=Q;g.gain.value=v;n.connect(fl);fl.connect(g);g.connect(out);n.start();if(lfo){const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=lfo;lg.gain.value=dep;l.connect(lg);lg.connect(g.gain);l.start()}}
+function osc(out,f,v,ty){const o=AC.createOscillator(),g=AC.createGain();o.type=ty||"sine";o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(out);o.start();return o}
+function buildLock(){if(LKB)return;LKB=1;osc(gL,60,.11);osc(gL,60.6,.09);osc(gL,120,.05);osc(gL,180,.02);bed(gL,2600,.8,.035,.23,.03);bed(gL,300,.5,.05,.07,.02)}
+function buildHub(){if(HUB)return;HUB=1;const lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=260;lp.connect(gH);bed(lp,200,.4,.5,.12,.2);osc(gH,48,.09);osc(gH,3100,.004);bed(gH,4000,2,.012,.3,.01)}
+function buildSecret(){if(SECB)return;SECB=1;
  const lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=240;lp.Q.value=5;lp.connect(mg);
  [41.2,55,55.5,82.4].forEach(f=>{const o=AC.createOscillator(),g=AC.createGain();o.type="sawtooth";o.frequency.value=f;g.gain.value=.07;o.connect(g);g.connect(lp);o.start()});
- const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=.07;lg.gain.value=130;l.connect(lg);lg.connect(lp.frequency);l.start();
+ const l=AC.createOscillator(),lgn=AC.createGain();l.frequency.value=.07;lgn.gain.value=130;l.connect(lgn);lgn.connect(lp.frequency);l.start();
  const n=AC.createBufferSource(),b=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;n.buffer=b;n.loop=true;
  const bp=AC.createBiquadFilter(),ng=AC.createGain();bp.type="bandpass";bp.frequency.value=500;bp.Q.value=.7;ng.gain.value=.05;n.connect(bp);bp.connect(ng);ng.connect(mg);n.start();
  const l2=AC.createOscillator(),l2g=AC.createGain();l2.frequency.value=.05;l2g.gain.value=300;l2.connect(l2g);l2g.connect(bp.frequency);l2.start()}
- AC.resume();ambOn=1;applyVol();clearTimeout(ambT);ambT=setTimeout(blip,2500)}catch(e){}}
-function ambStop(){ambOn=0;clearTimeout(ambT);CL.forEach(a=>a.pause());DUCK=0;if(AC&&mg){mg.gain.setTargetAtTime(0,AC.currentTime,.25);setTimeout(()=>{if(!ambOn)AC.suspend()},1200)}}
+function buildScene(id){if(id==="s3")buildSecret();else if(id==="s2")buildHub();else buildLock()}
+function blipS(r){if(r<.4){tn(mg,70,35,.5,"sine",.5);tn(mg,70,35,.5,"sine",.5,.35)}else if(r<.75){tn(mg,900+Math.random()*900,0,3,"sine",.1)}
+ else{const t=AC.currentTime,o=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain();o.type="sawtooth";o.frequency.setValueAtTime(110,t);o.frequency.linearRampToValueAtTime(70,t+4);f.type="bandpass";f.frequency.value=400;f.Q.value=8;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.22,t+2);g.gain.linearRampToValueAtTime(.0001,t+4.5);o.connect(f);f.connect(g);g.connect(mg);o.start(t);o.stop(t+4.6)}}
+function blipL(r){if(r<.3){ns(gL,.012,.5,3500);tn(gL,160,120,.04,"square",.08)}else if(r<.5){ns(gL,.35,.1,2200)}else if(r<.75){tn(gL,1000,0,.09,"sine",.05)}else if(r<.9){tn(gL,70,40,.45,"sine",.3)}else{tn(gL,120,0,.18,"sawtooth",.06);ns(gL,.18,.05,900)}}
+function blipH(r){if(r<.6){const n=3+Math.floor(Math.random()*4);for(let i=0;i<n;i++)tn(gH,1500+Math.random()*2200,0,.04,"square",.035,i*.05)}else if(r<.8){tn(gH,52,42,.9,"sine",.25)}else{ns(gH,.25,.05,1800)}}
+function blip(){if(!AC||AC.state!=="running"){ambT=setTimeout(blip,2500);return}const r=Math.random();if(scene==="s3")blipS(r);else if(scene==="s2")blipH(r);else blipL(r);ambT=setTimeout(blip,scene==="s3"?4000+Math.random()*6000:scene==="s2"?1800+Math.random()*3500:2500+Math.random()*5000)}
+function setScene(id){scene=id;DUCK=0;clearTimeout(ambT);if(id!=="s3")CL.forEach(a=>a.pause());if(AC){buildScene(id);applyVol();AC.resume();ambT=setTimeout(blip,1800)}}
+function unlockAudio(){if(gest&&AC&&AC.state==="running")return;if(!ensureAC())return;AC.resume();gest=1;buildScene(scene);applyVol();clearTimeout(ambT);ambT=setTimeout(blip,2200);const h=$("#sndhint");if(h)h.hidden=true}
+["pointerdown","keydown","touchstart"].forEach(ev=>addEventListener(ev,unlockAudio,{passive:true,capture:true}));
+const _l={},_m={click:40,tick:300,chirp:350,static:80,glitch:150};
+function sfx(n){if(!AC||AC.state!=="running"||!SG)return;const now=performance.now();if(_m[n]&&_l[n]&&now-_l[n]<_m[n])return;_l[n]=now;
+ switch(n){
+ case"click":tn(SG,1500,800,.04,"square",.05);break;
+ case"tick":tn(SG,2400,2000,.02,"square",.03);break;
+ case"deny":tn(SG,190,90,.35,"sawtooth",.18);ns(SG,.12,.1,800);break;
+ case"ok":[0,1,2].forEach(i=>tn(SG,520+i*200,0,.12,"square",.07,i*.09));break;
+ case"good":[523,659,784,1047].forEach((f,i)=>tn(SG,f,0,.25,"triangle",.1,i*.09));break;
+ case"glitch":ns(SG,.28,.22,2600);tn(SG,1300,90,.22,"sawtooth",.09);ns(SG,.07,.2,5200,.14);break;
+ case"static":ns(SG,.16,.14,3200);break;
+ case"chirp":tn(SG,900,1900,.08,"sine",.05);tn(SG,1900,1300,.06,"sine",.035,.07);break;
+ case"reveal":[0,1,2,3,4].forEach(i=>tn(SG,700+i*260,0,.05,"square",.045,i*.045));ns(SG,.25,.08,2600,.05);break;
+ case"key":tn(SG,70,40,.5,"sine",.5);tn(SG,2000,900,.05,"square",.08,.04);tn(SG,300,900,.35,"triangle",.07,.2);break;
+ case"whoosh":ns(SG,.4,.14,900);break;
+ case"boom":tn(SG,55,28,.8,"sine",.7);ns(SG,.3,.12,300);break;
+ case"buzz":tn(SG,120,100,.25,"sawtooth",.06);ns(SG,.2,.05,1200);break;
+ case"alarm":for(let i=0;i<4;i++)tn(SG,i%2?640:900,0,.2,"sawtooth",.1,i*.22);break}}
 $("#mute").onclick=()=>{MUTED=!MUTED;if(!MUTED&&!VOL){VOL=.3;$("#vol").value=30}applyVol()};
 $("#vol").oninput=e=>{VOL=e.target.value/100;MUTED=false;applyVol()};
-document.addEventListener("visibilitychange",()=>{if(!AC)return;if(document.hidden)AC.suspend();else if(ambOn)AC.resume()});
+document.addEventListener("visibilitychange",()=>{if(!AC)return;if(document.hidden)AC.suspend();else AC.resume()});
 const AU=[["sleeping","A-1","The creature, asleep. Recorded by Rogue on Day 2."],["audio","A-2","Recorded at the edge of the pit. It was awake for this one."],["growl","A-3","Pit microphone, Day 5. Seconds before the incident."],["twerk","A-4","Day 4. Antonio, furious that the crew told him to twerk for the creature we were studying."],["threat","A-5","Day 8. Antonio’s threat after attacking the crew."],["leak","LEAK","Antonio’s response when the crew confronted him with the CCTV footage."]];
 const LK=AU.length-1;
 const row=(a,i)=>`<div class="pl"><button class="pb" data-k="${i}" aria-label="Play ${a[1]}">▶</button><div class="pi"><b>${i<LK?"EVIDENCE "+a[1]:"LEAKED AUDIO"}</b> ${a[2]}<div class="pr" data-k="${i}"><i></i></div></div><span class="pt">0:00</span></div>`;
@@ -406,14 +457,15 @@ function mkClips(){AU.forEach((a,i)=>{const e=new Audio(AUD[a[0]]);e.preload="me
  e.onloadedmetadata=e.ontimeupdate;e.onended=e.onpause=e.onplay=syncBtns;if(i===LK)e.addEventListener("ended",()=>{$("#tr").hidden=false})});}
 applyVol();
 var lockSw=0;
-function show(id){if(id!=="s1"&&lockSw){lockSw=0;$("#sw").innerHTML="";$("#sw").hidden=true}$$(".stage").forEach(e=>e.classList.toggle("on",e.id===id));document.title=id==="s2"?"TONIO_FILES // DECRYPTED":id==="s3"?"RESTRICTED":"THE TONIO FILES";$("#vbar").hidden=id!=="s3";id==="s3"?ambStart():ambStop();scrollTo(0,0)}
+function show(id){if(id!=="s1"&&lockSw){lockSw=0;$("#sw").innerHTML="";$("#sw").hidden=true}$$(".stage").forEach(e=>e.classList.toggle("on",e.id===id));document.title=id==="s2"?"TONIO_FILES // DECRYPTED":id==="s3"?"RESTRICTED":"THE TONIO FILES";$("#vbar").hidden=false;setScene(id);scrollTo(0,0)}
 function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 const BL=["root@fog:~# sudo decrypt tonio_files --all","[ OK ] bypassing the Entity firewall","[ OK ] 169 files recovered","[ OK ] mods notified: negative","[ !! ] something is watching this session","ACCESS GRANTED"];
 function boot(){const b=$("#boot");b.hidden=false;b.innerHTML="";let i=0;const fin=()=>{b.hidden=true};b.onclick=fin;
- (function nx(){if(b.hidden)return;if(i>=BL.length){setTimeout(fin,500);return}const l=document.createElement("div");l.className=/OK/.test(BL[i])?"ok":/!!/.test(BL[i])?"wn":"";l.textContent=BL[i++];b.appendChild(l);setTimeout(nx,380)})()}
+ (function nx(){if(b.hidden)return;if(i>=BL.length){setTimeout(fin,500);return}const l=document.createElement("div");l.className=/OK/.test(BL[i])?"ok":/!!/.test(BL[i])?"wn":"";l.textContent=BL[i++];b.appendChild(l);sfx("tick");setTimeout(nx,380)})()}
 function go2(){show("s2");boot()}
 show("s1");
-function tick(){const d=Math.max(0,T-Date.now()),s=Math.floor(d/1e3),done=d===0;
+var lastS=-1,doneSnd=0;
+function tick(){const d=Math.max(0,T-Date.now()),s=Math.floor(d/1e3),done=d===0;if(!done&&scene==="s1"&&s!==lastS){lastS=s;sfx("tick")}if(done&&!doneSnd){doneSnd=1;sfx("ok")}
  $("#cd").textContent=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60].map(pad).join(":");
  $("#bar").style.width=Math.min(100,Math.max(0,(Date.now()-S)/(T-S)*100))+"%";
  $("#keybtn").hidden=!done;$("#lockic").hidden=done;
@@ -421,12 +473,12 @@ function tick(){const d=Math.max(0,T-Date.now()),s=Math.floor(d/1e3),done=d===0;
  $("#clk").textContent=new Date().toTimeString().slice(0,8)}
 setInterval(tick,250);tick();
 $("#keybtn").onclick=()=>{$("#s1").classList.add("opening");setTimeout(()=>{$("#s1").classList.remove("opening");go2()},1100)};
-function lockWords(){if(lockSw)return;lockSw=1;const c=$("#sw");c.innerHTML="";c.hidden=false;const r=n=>Math.random()*n;
+function lockWords(){if(lockSw)return;lockSw=1;sfx("glitch");const c=$("#sw");c.innerHTML="";c.hidden=false;const r=n=>Math.random()*n;
  ["Telestobutbetter got the password","COW IS CLOSE","unlike you, needing a lot of hints","Wait… I think COW got it?!?","It’s your turn to crack the code, Astronaut?","YT"].forEach(w=>{const y=w==="YT",e=document.createElement(y?"a":"span");
   if(y){e.href="https://www.youtube.com/@ikiller_eg";e.target="_blank";e.rel="noopener";e.textContent="MORE HINTS ON KILLER_EG’S YOUTUBE ❤️";e.onclick=()=>setTimeout(thank,60)}else e.textContent=w;
   e.style.cssText=`--x0:${r(60)-5}vw;--y0:${r(100)}vh;--x1:${r(60)-5}vw;--y1:${r(100)}vh;--r:${r(16)-8}deg;--fs:${y?1.1:.95+r(.9)}rem;--d:${14+r(12)}s;--dl:-${r(14)}s`;c.appendChild(e)})}
 $("#unk").onclick=()=>{$("#kp").hidden=false;$("#kpw").focus();lockWords()};
-function early(){if(legacy($("#kpw").value)){idiot();return}if(vf(kdf(norm($("#kpw").value)))===KEYH){$("#kmsg").style.color="#7dff9b";$("#kmsg").textContent="ACCESS GRANTED. DECRYPTING…";setTimeout(()=>{$("#kp").hidden=true;go2()},700)}else{$("#kmsg").textContent="ACCESS DENIED."}}
+function early(){if(legacy($("#kpw").value)){idiot();return}if(vf(kdf(norm($("#kpw").value)))===KEYH){$("#kmsg").style.color="#7dff9b";sfx("ok");$("#kmsg").textContent="ACCESS GRANTED. DECRYPTING…";setTimeout(()=>{$("#kp").hidden=true;go2()},700)}else{$("#kmsg").textContent="ACCESS DENIED.";sfx("deny")}}
 $("#khint").onclick=()=>{$("#khtxt").textContent="HINT: ALL CAPS"};
 $("#kgo").onclick=early;$("#kpw").onkeydown=e=>{if(e.key==="Enter")early()};
 
@@ -439,16 +491,16 @@ $("#tl").innerHTML=LORE.map((t,i)=>`<p${i===4?" data-ur":i===2?" data-warn=\"a\"
 const FQ=[["Is Antonio really the best streamer?","Scientists are divided. The mods are not."],["Why does Antonio say “last game” and keep playing?","Nobody knows. The files are inconclusive."],["What happened on Uranus?","No comment. Please stop asking.",1],["Who leaked the Tonio Files?","Anonymous. Allegedly."],["Is Antonio wearing a wig?","No comment. Please don’t stare at it."],["Why do the hard drives always fail at 3:07 AM?","Coincidence. (It is not a coincidence.)"]];
 $("#fq").innerHTML=FQ.map(q=>`<details${q[2]?" data-ur":""}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("");
 $$("[data-i]").forEach(e=>{if(IMG[e.dataset.i])e.src=IMG[e.dataset.i]});
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.25});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");sfx("chirp");io.unobserve(x.target)}}),{threshold:.25});
 $$(".dc,.cl").forEach(e=>io.observe(e));
 const seen={a:0,b:0};let swimOn=0;
-function thank(){$("#sw").innerHTML="";$("#sw").hidden=true;$("#ty").hidden=false}
+function thank(){$("#sw").innerHTML="";$("#sw").hidden=true;$("#ty").hidden=false;sfx("good")}
 $("#ty").onclick=()=>{$("#ty").hidden=true};
 $("#tpb").onclick=()=>{document.body.classList.add("gx");setTimeout(()=>{document.body.classList.remove("gx");$("#tp").hidden=true},600)};
-function warn(k){seen[k]=1;document.body.classList.add("gx");setTimeout(()=>{$("#warn").hidden=false},700)}
+function warn(k){seen[k]=1;document.body.classList.add("gx");sfx("glitch");setTimeout(()=>{$("#warn").hidden=false;sfx("alarm")},700)}
 $("#wok").onclick=()=>{document.body.classList.remove("gx");$("#warn").hidden=true;if(seen.a&&seen.b)swim()};
 const SW=["WHY?","INCIDENT?","WAS IT ALL FAKE?","IS THAT A WIG?","HE’S NOT TALKING...","PUSHED?","CCTV FOOTAGE","WHERE IS ROGUE?","WE DON’T TALK ABOUT IT","WHAT HAPPENED IN 2017?","FOURTH SEAT?","NOT A WIG","YT"];
-function swim(){if(swimOn)return;swimOn=1;const c=$("#sw");c.hidden=false;const r=n=>Math.random()*n;
+function swim(){if(swimOn)return;swimOn=1;sfx("glitch");const c=$("#sw");c.hidden=false;const r=n=>Math.random()*n;
  SW.forEach(w=>{const y=w==="YT",e=document.createElement(y?"a":"span");
   if(y){e.href="https://www.youtube.com/@ikiller_eg";e.target="_blank";e.rel="noopener";e.textContent="SUBSCRIBE TO KILLER_EG ON YOUTUBE ❤️";e.onclick=()=>setTimeout(thank,60)}else e.textContent=w;
   e.style.cssText=`--x0:${r(90)-10}vw;--y0:${r(100)}vh;--x1:${r(90)-10}vw;--y1:${r(100)}vh;--r:${r(20)-10}deg;--fs:${y?1.3:1.2+r(2)}rem;--d:${16+r(14)}s;--dl:-${r(20)}s`;
@@ -481,17 +533,17 @@ const QZ=[
  {t:"leak",q:"Here’s Antonio’s leak from 2023. Do you like what you see?",o:["Yes","Yes"]}];
 let qi=0,qs=0,QD=0;
 function qNext(){$("#qb").insertAdjacentHTML("beforeend",`<p><button class="btn" id="qnx">${qi===QZ.length-1?"SEE RESULT":"NEXT"}</button></p>`)}
-function qDone(ok,msg){QD=1;$$("#qb .qa,#qlock,#qs").forEach(b=>b.disabled=true);if(ok===null)return;const f=$("#qf");f.style.color=ok?"#7dff9b":"var(--bl)";f.textContent=msg;if(ok)qs++;qNext()}
+function qDone(ok,msg){QD=1;$$("#qb .qa,#qlock,#qs").forEach(b=>b.disabled=true);if(ok===null)return;const f=$("#qf");f.style.color=ok?"#7dff9b":"var(--bl)";f.textContent=msg;sfx(ok?"good":"deny");if(ok)qs++;qNext()}
 function qRender(){QD=0;const q=QZ[qi],b=$("#qb");
  if(qi>=QZ.length){const p=Math.round(qs/QZ.length*100);b.innerHTML=`<div class="mut">RESULT</div><h3>You are</h3><div class="qp">${p}% Antonio</div><p>${p===100?"You ARE Antonio. Please stop reading your own files.":p>=67?"Suspiciously Antonio. The mods are taking notes.":p>=34?"Mid-tier Antonio. Chat has questions.":"Impostor detected. The Entity has been notified."}</p><button class="btn" id="qre">TRY AGAIN</button> <button class="btn o" id="qx2">CLOSE</button>`;return}
  let h=`<div class="mut">QUESTION ${qi+1}/${QZ.length}</div><h3>${q.q}</h3>`;
  if(q.t==="slider")h+=`<input id="qs" type="range" min="0" max="100" value="50" aria-label="Baldness"><div class="qp" id="qv">50%</div><button class="btn" id="qlock">LOCK IN</button>`;
  else{if(q.t==="leak")h+=`<p><a class="btn o" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener">Click here</a></p>`;h+=`<div class="qo">`+q.o.map((o,i)=>`<button class="btn o qa" data-i="${i}">${o}</button>`).join("")+`</div>`}
  b.innerHTML=h+`<div id="qf" class="out"></div>`}
-async function qHack(){const f=$("#qf");f.style.color="var(--bl)";f.textContent="WRONG.";await wait(900);f.textContent="> ANSWER OVERRIDDEN BY KILLER_EG…";await wait(800);const bx=$("#qbox"),fin="JUST KIDDING. CORRECT. HE IS GOOD.";bx.classList.add("gx2");for(let i=0;i<14;i++){f.textContent=[...fin].map(c=>c===" "||Math.random()>.5?c:"█▓▒░#@%&?!"[Math.floor(Math.random()*10)]).join("");await wait(90)}bx.classList.remove("gx2");f.style.color="#7dff9b";f.textContent=fin;qs++;qNext()}
+async function qHack(){const f=$("#qf");f.style.color="var(--bl)";f.textContent="WRONG.";sfx("deny");await wait(900);f.textContent="> ANSWER OVERRIDDEN BY KILLER_EG…";sfx("glitch");await wait(800);const bx=$("#qbox"),fin="JUST KIDDING. CORRECT. HE IS GOOD.";bx.classList.add("gx2");for(let i=0;i<14;i++){f.textContent=[...fin].map(c=>c===" "||Math.random()>.5?c:"█▓▒░#@%&?!"[Math.floor(Math.random()*10)]).join("");await wait(90)}bx.classList.remove("gx2");f.style.color="#7dff9b";f.textContent=fin;sfx("good");qs++;qNext()}
 $("#qstart").onclick=()=>{qi=0;qs=0;qRender();$("#qz").hidden=false};
 $("#qclose").onclick=()=>{$("#qz").hidden=true};
-document.addEventListener("input",e=>{if(e.target.id==="qs")$("#qv").textContent=e.target.value+"%"});
+document.addEventListener("input",e=>{if(e.target.id==="qs"){$("#qv").textContent=e.target.value+"%";sfx("tick")}});
 $("#qb").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
  if(t.id==="qnx"){qi++;qRender();return}
  if(t.id==="qre"){qi=0;qs=0;qRender();return}
@@ -509,8 +561,8 @@ const MAXT=3;let tries=0,locked=false,hl=0;
 try{tries=+localStorage.getItem("ur_t")||0;hl=+localStorage.getItem("ur_h")||0;if(location.hash==="#preview"){tries=0;hl=0;localStorage.removeItem("ur_t");localStorage.removeItem("ur_h")}}catch(e){}
 const saveT=()=>{try{localStorage.setItem("ur_t",tries)}catch(e){}};
 const left=()=>{$("#left").textContent="ATTEMPTS LEFT: "+(MAXT-tries)};
-function lockUI(q){locked=true;$("#hbtn").disabled=true;$("#pw").disabled=true;$("#go").disabled=true;$("#left").textContent="";$("#msg").textContent="MISSION LOCKED. THREE FAILED ATTEMPTS. THE FOLDER HAS SEALED ITSELF.";if(!q){document.body.classList.add("gx");setTimeout(()=>document.body.classList.remove("gx"),900)}}
-function gate(){if(locked)return;if(legacy($("#pw").value)){tries++;saveT();left();idiot();return}const dk=kdf(norm($("#pw").value));if(vf(dk)===VH){CK=ekey(dk);tries=0;saveT();try{localStorage.removeItem("ur_h")}catch(e){}hackSeq()}else{tries++;saveT();$("#pw").value="";if(tries>=MAXT)lockUI();else{left();$("#msg").textContent="ACCESS DENIED. This attempt has been reported to the mods."}}}
+function lockUI(q){locked=true;sfx("glitch");$("#hbtn").disabled=true;$("#pw").disabled=true;$("#go").disabled=true;$("#left").textContent="";$("#msg").textContent="MISSION LOCKED. THREE FAILED ATTEMPTS. THE FOLDER HAS SEALED ITSELF.";if(!q){document.body.classList.add("gx");setTimeout(()=>document.body.classList.remove("gx"),900)}}
+function gate(){if(locked)return;if(legacy($("#pw").value)){tries++;saveT();left();idiot();return}const dk=kdf(norm($("#pw").value));if(vf(dk)===VH){CK=ekey(dk);tries=0;saveT();try{localStorage.removeItem("ur_h")}catch(e){}hackSeq()}else{tries++;saveT();$("#pw").value="";if(tries>=MAXT)lockUI();else{left();sfx("deny");$("#msg").textContent="ACCESS DENIED. This attempt has been reported to the mods."}}}
 const HINTS=["CODENAME“SPECIMEN NUMBER”“PLANET NAME”","NO CAPS"];
 function renderHints(){$("#hlist").innerHTML=HINTS.slice(0,hl).map((h,i)=>`<p style="color:var(--bl)">${i?"EXTRA HINT":"HINT"}: ${h}</p>`).join("");if(hl>=2){$("#hbtn").textContent="NO MORE HINTS";$("#hbtn").disabled=true}}
 $("#hbtn").onclick=()=>{if(locked||hl>=2)return;const n=MAXT-tries;if(n<=1){$("#hwt").textContent="NOT ENOUGH TRIES LEFT FOR A HINT.";$("#hyes").hidden=true;$("#hno").textContent="OK"}else{$("#hyes").hidden=false;$("#hno").textContent="CANCEL";$("#hwt").textContent="WARNING: A HINT TAKES AWAY 1 OF YOUR "+n+" TRIES."}$("#hw").hidden=false};
@@ -558,5 +610,25 @@ $("#back1").onclick=()=>show("s2");
 if(matchMedia("(hover:hover) and (pointer:fine)").matches){document.documentElement.classList.add("cx");const c=$("#cur");let q=0,mx=0,my=0;
  addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY;c.style.opacity=1;c.classList.toggle("h",!!(e.target.closest&&e.target.closest("a,button,summary,[data-warn],[data-ur],.rx,.zoom,.pr,#tr,#smile img")));if(!q){q=1;requestAnimationFrame(()=>{c.style.transform=`translate(${mx-2}px,${my-2}px)`;q=0})}},{passive:true});
  document.addEventListener("mouseleave",()=>{c.style.opacity=0})}
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
+ if(t.closest("#keybtn"))return sfx("key");
+ if(t.closest(".rvb"))return sfx("reveal");
+ if(t.closest("[data-ur]"))return sfx("glitch");
+ if(t.closest("[data-warn]"))return;
+ if(t.closest(".rx"))return sfx("static");
+ if(t.closest("#tr"))return sfx("boom");
+ if(t.closest("#smile"))return sfx("static");
+ if(t.closest("img.zoom"))return sfx("whoosh");
+ if(t.closest(".bit,.qa,#qlock"))return;
+ if(t.closest("button,a,summary,.pr"))sfx("click")});
+(function(){const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ const d=$("#dust");for(let i=0;i<26;i++){const e=document.createElement("i"),s=1+Math.random()*2;e.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${9+Math.random()*12}s;animation-delay:-${Math.random()*20}s;--dx:${Math.random()*80-40}px`;d.appendChild(e)}
+ const hr=$("#hrn");for(let i=0;i<Math.ceil(innerWidth/42);i++){const c=document.createElement("div");c.className="rc";c.style.left=i*42+"px";c.style.animationDuration=(8+Math.random()*10)+"s";c.style.animationDelay="-"+Math.random()*10+"s";c.textContent=Array.from({length:40},()=>"01ABCDEF23456789"[Math.floor(Math.random()*16)]).join("\n");hr.appendChild(c)}
+ setInterval(()=>{if(scene==="s1")$("#hudt").textContent=new Date().toTimeString().slice(0,8)},500);
+ function flick(){if(scene==="s1"&&!RM){const f=$("#lkfl");f.style.opacity=.55;sfx("buzz");setTimeout(()=>{f.style.opacity=0},90);setTimeout(()=>{f.style.opacity=.4},210);setTimeout(()=>{f.style.opacity=0},290)}setTimeout(flick,6000+Math.random()*9000)}
+ function gb(){if(scene==="s1"&&!RM){const h=$("#s1 .gl");h.classList.add("gb");sfx("glitch");setTimeout(()=>h.classList.remove("gb"),260)}setTimeout(gb,7000+Math.random()*9000)}
+ setTimeout(flick,4000);setTimeout(gb,6000);
+ const TL=["[NET] connection from 10.0.0.7","[LOG] someone is reading the files","[SYS] fan speed 87%","[WARN] unknown viewer detected (YOU)","[NET] packet loss 3%","[ALERT] “one last game” detected","[SYS] uranus.sys: do not open","[LOG] chat is typing…","[NET] uploading evidence…","[LOG] KILLER_EG was here"];
+ setInterval(()=>{if(scene!=="s2")return;const p=$("#ticker");p.textContent=(p.textContent+pick(TL)+"\n").split("\n").slice(-6).join("\n");sfx("chirp")},3200)})();
 </script>
 </body></html>
