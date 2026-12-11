@@ -191,6 +191,16 @@ html.cx,html.cx *{cursor:none!important}
 @keyframes idp{50%{opacity:.6}}
 @keyframes idj{50%{margin:2px -2px}}
 html.frozen #cur{display:none}html.frozen,html.frozen *{cursor:none!important}
+#kchat{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(340px,calc(100vw - 32px));z-index:8000;background:#0e0e12;border:1px solid var(--bl);box-shadow:0 0 24px #d4172a66;font:.85rem/1.4 var(--mono);transform:translateY(130%);transition:transform .35s ease-out}
+#kchat.open{transform:none}
+#kchat .kh{padding:8px 12px;border-bottom:1px solid var(--ln);display:flex;justify-content:space-between;align-items:center;gap:8px}
+#kchat .kb{padding:10px;min-height:170px;display:grid;gap:6px;align-content:end}
+.km{background:#1c1c24;padding:7px 11px;border-radius:12px;max-width:92%;justify-self:start;animation:kin .2s ease-out}
+@keyframes kin{from{transform:translateY(6px);opacity:0}}
+.km.kty{background:none;color:var(--mut);padding-left:2px}
+.dots i{display:inline-block;width:4px;height:4px;margin:0 1px;border-radius:50%;background:var(--mut);animation:kd 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes kd{50%{opacity:.2}}
 .last{border-left:3px solid var(--bl);padding-left:14px;color:var(--bl)}
 .ur{text-align:center;font:900 1.7rem var(--hd);letter-spacing:.25em;margin:30px 0 6px;color:var(--bl)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -202,6 +212,7 @@ html.frozen #cur{display:none}html.frozen,html.frozen *{cursor:none!important}
 <div id="warn" hidden><div class="bx"><div class="rec">⚠ WARNING ⚠</div><h3 class="gl s" data-t="DO NOT SEARCH THE URANUS INCIDENT">DO NOT SEARCH THE URANUS INCIDENT</h3><p class="mut">You were not supposed to find this. They are watching the search bar.</p><button class="btn" id="wok">OK</button></div></div>
 <div id="sw" hidden></div>
 <button id="ty" class="btn" hidden>Thank you ❤️</button>
+<div id="kchat"><div class="kh"><b>KILLER_EG</b><span style="color:#7dff9b">● online</span></div><div class="kb" id="kb"><div class="km kty" id="kty" hidden>KILLER_EG is typing <span class="dots"><i></i><i></i><i></i></span></div></div></div>
 <div id="idiot" hidden><pre id="idsk">      _______________
     .'               '.
    /   ___       ___   \
@@ -339,19 +350,27 @@ function openCase(){try{const o=JSON.parse(decCase(CK));$("#case").innerHTML=o.h
 const password="gasgiant",backup_password="subject07uranus"; // secret room password. change before launch
 const legacy=v=>{const n=norm(v);return n===password||n===backup_password};
 let idiotOn=0;
-function idiot(){if(idiotOn)return;idiotOn=1;document.documentElement.classList.add("frozen");document.body.classList.add("gx");
+function idiot(){if(idiotOn)return;idiotOn=1;
  let A,G;try{A=new(window.AudioContext||window.webkitAudioContext)();G=A.createGain();G.gain.value=(MUTED?0:Math.min(1,VOL+.2))*.5;G.connect(A.destination)}catch(e){A=null}
  const tone=(f0,f1,d,ty,v,t0)=>{if(!A)return;const t=A.currentTime+(t0||0),o=A.createOscillator(),g=A.createGain();o.type=ty;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(G);o.start(t);o.stop(t+d+.05)};
  const hiss=(d,v,t0)=>{if(!A)return;const t=A.currentTime+(t0||0),b=A.createBuffer(1,Math.floor(A.sampleRate*d),A.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;const n=A.createBufferSource(),g=A.createGain();n.buffer=b;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);n.connect(g);g.connect(G);n.start(t)};
  const hit=()=>{tone(60,30,.5,"sine",.9);tone(1400,260,.28,"sawtooth",.3);hiss(.18,.35)};
- hiss(.6,.6);tone(900,50,.8,"sawtooth",.45);
- const W=["YOU","FUCKING","IDIOT"],box=$("#idblks"),S=Math.min(innerWidth*.16,150);
- const word=(t,y)=>{const b=document.createElement("div");b.className="ib";b.style.cssText=`left:50%;top:${y}%;--s:${S}px;--r:0deg`;b.textContent=t;box.appendChild(b);hit()};
- const stack=()=>{const b=document.createElement("div");b.className="ib";const s=S*(.25+Math.random()*.3);b.style.cssText=`left:${15+Math.random()*70}%;top:${15+Math.random()*70}%;--s:${s}px;--r:${Math.random()*24-12}deg`;b.innerHTML=W.join("<br>");box.appendChild(b);tone(55,30,.35,"sine",.7);hiss(.1,.25)};
- setTimeout(()=>{$("#idiot").hidden=false;document.body.classList.remove("gx");tone(50,32,1.3,"sine",1)},700);
- setTimeout(()=>word("YOU",24),1500);setTimeout(()=>word("FUCKING",50),2000);setTimeout(()=>word("IDIOT",76),2500);
- setTimeout(()=>{tone(70,300,5,"sawtooth",.22);for(let i=0;i<9;i++)setTimeout(stack,i*500)},3200);
- setTimeout(()=>location.reload(),8300)}
+ const ping=()=>{tone(660,880,.12,"sine",.35);tone(990,1320,.14,"sine",.25,.1)};
+ const M=["hi","oh you got the password wow","oppsie that’s not the password you were supposed to find"],kb=$("#kb"),ty=$("#kty");
+ const say=t=>{ty.hidden=true;const m=document.createElement("div");m.className="km";m.textContent=t;kb.insertBefore(m,ty);ping()};
+ const go=()=>{document.documentElement.classList.add("frozen");document.body.classList.add("gx");hiss(.6,.6);tone(900,50,.8,"sawtooth",.45);
+  const W=["YOU","FUCKING","IDIOT"],box=$("#idblks"),S=Math.min(innerWidth*.16,150);
+  const word=(t,y)=>{const b=document.createElement("div");b.className="ib";b.style.cssText=`left:50%;top:${y}%;--s:${S}px;--r:0deg`;b.textContent=t;box.appendChild(b);hit()};
+  const stack=()=>{const b=document.createElement("div");b.className="ib";const s=S*(.25+Math.random()*.3);b.style.cssText=`left:${15+Math.random()*70}%;top:${15+Math.random()*70}%;--s:${s}px;--r:${Math.random()*24-12}deg`;b.innerHTML=W.join("<br>");box.appendChild(b);tone(55,30,.35,"sine",.7);hiss(.1,.25)};
+  setTimeout(()=>{$("#idiot").hidden=false;document.body.classList.remove("gx");tone(50,32,1.3,"sine",1)},700);
+  setTimeout(()=>word("YOU",24),1500);setTimeout(()=>word("FUCKING",50),2000);setTimeout(()=>word("IDIOT",76),2500);
+  setTimeout(()=>{tone(70,300,5,"sawtooth",.22);for(let i=0;i<9;i++)setTimeout(stack,i*500)},3200);
+  setTimeout(()=>location.reload(),8300)};
+ $("#kchat").classList.add("open");ping();
+ setTimeout(()=>{ty.hidden=false},600);setTimeout(()=>say(M[0]),1500);
+ setTimeout(()=>{ty.hidden=false},2100);setTimeout(()=>say(M[1]),3300);
+ setTimeout(()=>{ty.hidden=false},3900);setTimeout(()=>say(M[2]),5400);
+ setTimeout(go,6900)}
 const IMG={"selfie": "assets/img/selfie.jpg", "fit": "assets/img/fit.jpg", "buff": "assets/img/buff.jpg", "luna": "assets/img/luna.jpg", "cap": "assets/img/cap.jpg", "sahour": "assets/img/sahour.jpg", "vs": "assets/img/vs.jpg", "dead": "assets/img/dead.jpg", "smile": "assets/img/smile.jpg", "pose": "assets/img/pose.jpg", "knife": "assets/img/knife.jpg", "shower": "assets/img/shower.jpg", "tfans": "assets/img/tfans.jpg", "veg": "assets/img/veg.jpg", "desk": "assets/img/desk.jpg"};
 const BY='Made by <a class="by" href="https://www.youtube.com/@ikiller_eg" target="_blank" rel="noopener" aria-label="Made by KILLER_EG"><span class="a">Anonymous</span><span class="rev">KILLER_EG</span></a>';
 $$(".byslot").forEach(e=>e.innerHTML=BY);
